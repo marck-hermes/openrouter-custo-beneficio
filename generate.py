@@ -663,7 +663,7 @@ TMPL = r"""<!DOCTYPE html>
       <div><label>Agente minimo</label><input id="fMinCu" type="number" min="0" max="200" placeholder="ex.: 110" style="width:100px"></div>
       <div><label>US$/mes maximo</label><input id="fMaxCost" type="number" min="0" step="0.5" placeholder="ex.: 5" style="width:105px"></div>
       <div class="check"><input id="fFree" type="checkbox"><span>So gratuitos</span></div>
-      <div class="check"><input id="fTools" type="checkbox" checked><span>Exigir function calling</span></div>
+      <div class="check"><input id="fTools" type="checkbox"><span>Exigir function calling</span></div>
       <div class="check"><input id="fFlex" type="checkbox"><span>Mostrar preços Flex</span></div>
     </div>
     <div style="overflow-x:auto">
@@ -695,6 +695,8 @@ TMPL = r"""<!DOCTYPE html>
   pelo cache &mdash; comparavel entre modelos, ao contrario da media bruta de entrada e saida.
 </footer>
 <script>
+console.log("=== Dashboard script START ===");
+console.log("DATA length:", typeof DATA !== 'undefined' ? DATA.length : 'UNDEFINED');
 const DATA = __DATA__;
 const MED_CU = __MED__;
 const N_GRADED = __N__;
@@ -1061,6 +1063,10 @@ document.getElementById("btnNoCache").addEventListener("click", ()=>setMix(0, 3)
 document.getElementById("btnCacheMax").addEventListener("click", ()=>setMix(95, 0.5));
 
 refreshAll();
+console.log("=== Dashboard script END ===");
+console.log("stTotal:", document.getElementById("stTotal")?.textContent);
+console.log("stGraded:", document.getElementById("stGraded")?.textContent);
+console.log("stFree:", document.getElementById("stFree")?.textContent);
 </script>
 </body>
 </html>
