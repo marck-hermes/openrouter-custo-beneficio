@@ -62,8 +62,42 @@ def openrouter_key():
 
 def step_openrouter():
     doc = fetch_json("https://openrouter.ai/api/v1/models")
+    
+    # Carrega modelos da execução anterior para comparação
+    prev_file = DATA / "or_models.json"
+    prev_ids = set()
+    if prev_file.exists():
+        try:
+            prev_doc = json.loads(prev_file.read_text(encoding="utf-8"))
+            prev_ids = {m["id"] for m in prev_doc.get("data", [])}
+        except Exception:
+            pass
+    
+    curr_ids = {m["id"] for m in doc["data"]}
+    
+    # Salva modelos atuais
     (DATA / "or_models.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    
+    # Compara mudanças
+    added = curr_ids - prev_ids
+    removed = prev_ids - curr_ids
+    
     log(f"1. OpenRouter: {len(doc['data'])} modelos")
+    if prev_ids:
+        log(f"   🆕 Novos: {len(added)} | 🗑️ Removidos: {len(removed)}")
+        if added:
+            for mid in sorted(added)[:15]:
+                log(f"      + {mid}")
+            if len(added) > 15:
+                log(f"      + ... e mais {len(added) - 15}")
+        if removed:
+            for mid in sorted(removed)[:15]:
+                log(f"      - {mid}")
+            if len(removed) > 15:
+                log(f"      - ... e mais {len(removed) - 15}")
+    else:
+        log("   (primeira execução — sem baseline para comparar)")
+    
     return len(doc["data"])
 
 
@@ -237,6 +271,37 @@ def step_flex_pricing():
     log(f"Flex pricing: {len(flex)}/{len(oids)} modelos com Flex")
 
 
+def step_manufacturer_data():
+    """Adiciona dados oficiais do fabricante para modelos sem AI IQ mas com specs conhecidos."""
+    manufacturer_data = {
+        "amazon/ergo-1.0": {
+            "source": "aws.amazon.com/products/ergo",
+            "source_label": "Amazon (fabricante)",
+            "specs": {
+                "total_params": "1.1T",
+                "active_params": "55B",
+                "architecture": "Mixture-of-Experts (256 experts, 8 active/token + 1 shared)",
+                "context_window": "1M tokens",
+                "max_output": "128K tokens",
+                "speed_standard": "400 tok/s (Bedrock)",
+                "speed_turbo": "2,200 tok/s (Turbo mode, preview)",
+                "pricing_input": 1.0,
+                "pricing_output": 3.0,
+                "pricing_cache_read": 0.03,
+                "benchmarks": {
+                    "claim": "#1 entre modelos open-weight dos EUA em 7/7 benchmarks de coding (DeepSWE, FrontierSWE v2, Terminal-Bench 4.0, ProgramBench, FMR-Bench AI SWE, Ultra Long Horizon, Code Quality)",
+                    "note": "Auto-relatado pelo fabricante"
+                },
+                "license": "Amazon Ergo Open-Weights License (uso comercial, fine-tune, redistribuição)",
+                "availability": "Amazon Bedrock, SageMaker AI, Hugging Face, Kiro"
+            },
+            "disclaimer": "Dados fornecidos pelo próprio fabricante (Amazon AWS). Não validados por benchmark independente (AI IQ, Artificial Analysis, LMArena). Performance real pode variar."
+        }
+    }
+    (DATA / "manufacturer_data.json").write_text(json.dumps(manufacturer_data, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"Manufacturer data: {len(manufacturer_data)} modelo(s) com specs oficiais")
+
+
 def step_generate():
     env = os.environ.copy()
     env["DASH_DATA"] = str(DATA)
@@ -283,6 +348,7 @@ def main():
     step_probe(skip_probe=skip_probe)
     step_arena()
     step_speed()
+    step_manufacturer_data()
     step_generate()
     step_flex_pricing()   # roda DEPOIS do generate (data.json já existe)
     if skip_deploy:

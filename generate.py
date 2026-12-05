@@ -47,6 +47,12 @@ try:
 except (FileNotFoundError, ValueError):
     flex_pricing = {}
 
+# Manufacturer data (preenchido por refresh.py via step_manufacturer_data)
+try:
+    manufacturer_data = dload("manufacturer_data.json")
+except (FileNotFoundError, ValueError):
+    manufacturer_data = {}
+
 
 def pricing(m):
     p = m.get("pricing") or {}
@@ -370,7 +376,9 @@ limits = (
     f"{sum(1 for p in probe.values() if p['status']=='ok')} respondem, "
     f"{sum(1 for p in probe.values() if p['status']=='gated')} esta bloqueado por politica de harness "
     f"e {sum(1 for p in probe.values() if p['status']=='rate-limited')} estava limitado por taxa no momento do teste. "
-    f"Modelos sem nota exibem travessao: nao sao excluidos nem recebem estimativa."
+    f"Modelos sem nota exibem travessao: nao sao excluidos nem recebem estimativa. "
+    f"Obs.: a NVIDIA Build (<a href='https://build.nvidia.com/models' target='_blank'>build.nvidia.com/models</a>) "
+    f"oferece ~77 modelos com free endpoint via API NVIDIA (rate limits proprios, nao preco por token)."
 )
 
 DATA = json.dumps(rows, ensure_ascii=False)
@@ -631,6 +639,19 @@ TMPL = r"""<!DOCTYPE html>
   </div>
 
   <div class="card">
+    <h2>Dados do fabricante (sem AI IQ)</h2>
+    <p class="sub">Modelos com preço conhecido mas sem nota no AI IQ. <b>Especificações auto-relatadas pelo fabricante</b> — não validadas por benchmark independente. Use com cautela.</p>
+    <div style="overflow-x:auto">
+    <table id="mfrTable"><thead><tr>
+      <th data-e="id">Modelo</th><th data-e="provider">Provedor</th>
+      <th data-e="specs" style="max-width:400px">Especificações (fabricante)</th>
+      <th data-e="benchmarks">Benchmarks alegados</th>
+      <th data-e="source">Fonte</th>
+    </tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>Todos os modelos (IQ &ge; 100)</h2>
     <p class="sub">Clique no cabecalho para ordenar; "&#65291; 2&ordf; coluna" ou Shift+clique para uma segunda
     ordenacao (no celular, toque e segure). Clique na linha para o detalhe.
@@ -824,8 +845,41 @@ document.querySelectorAll("#exclTable th").forEach(th=>th.addEventListener("clic
   const k=th.dataset.e; if(!k) return;
   if(exclSort.k===k) exclSort.dir*=-1; else exclSort={k, dir:1};
   renderExcl();
-}));
+});
 renderExcl();
+
+// ---- tabela de dados do fabricante (sem AI IQ) ----
+const MFR = __MFRDATA__;
+function renderMfr() {
+  const list = [];
+  for (const [id, data] of Object.entries(MFR)) {
+    const s = data.specs || {};
+    const b = data.benchmarks || {};
+    list.push({
+      id: id,
+      provider: id.split("/")[0],
+      specs: [
+        s.total_params ? `Total: ${s.total_params}` : null,
+        s.active_params ? `Ativos: ${s.active_params}` : null,
+        s.architecture ? s.architecture : null,
+        s.context_window ? `Contexto: ${s.context_window}` : null,
+        s.max_output ? `Saída máx: ${s.max_output}` : null,
+        s.speed_standard ? `Velocidade: ${s.speed_standard}` : null,
+        s.speed_turbo ? `Turbo: ${s.speed_turbo}` : null,
+        s.license ? `Licença: ${s.license}` : null,
+        s.availability ? `Onde: ${s.availability}` : null
+      ].filter(Boolean).join(" | "),
+      benchmarks: b.claim ? `${b.claim} (${b.note || "auto-relatado"})` : "—",
+      source: `<a href="${data.source}" target="_blank" rel="noopener">${data.source_label || data.source}</a>`
+    });
+  }
+  document.querySelector("#mfrTable tbody").innerHTML = list.map(r =>
+    `<tr><td>${r.id}</td><td>${r.provider}</td><td style="font-size:11px;line-height:1.4">${r.specs}</td><td style="font-size:11px;line-height:1.4">${r.benchmarks}</td><td>${r.source}</td></tr>`
+  ).join("");
+}
+renderMfr();
+
+const frees = DATA.filter(r=>r.free).sort((a,b)=>(b.cu||0)-(a.cu||0));document.querySelector("#freeTable tbody").innerHTML = frees.map((r,i)=>
 
 const frees = DATA.filter(r=>r.free).sort((a,b)=>(b.cu||0)-(a.cu||0));document.querySelector("#freeTable tbody").innerHTML = frees.map((r,i)=>
   "<tr class='rowlink' data-id='"+r.id+"'><td>"+(i+1)+"</td><td>"+r.name+"</td>"+
@@ -1042,6 +1096,7 @@ out = (TMPL
        .replace("__NEXCL__", str(_n_excl))
        .replace("__EXCLREASON__", EXCL_REASON)
        .replace("__EXCLDATA__", EXCL_DATA)
+       .replace("__MFRDATA__", json.dumps(manufacturer_data, ensure_ascii=False))
        .replace("__MIX_TXT__",
                 f"em 30 dias o Hermes processou {MIX['uncached_in_M']:.1f}M tokens de entrada sem cache, "
                 f"{MIX['cache_read_M']:.1f}M de cache read e {MIX['out_M']:.2f}M de saida "

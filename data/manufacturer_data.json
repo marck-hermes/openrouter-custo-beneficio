@@ -1,0 +1,25 @@
+{
+ "amazon/ergo-1.0": {
+  "source": "aws.amazon.com/products/ergo",
+  "source_label": "Amazon (fabricante)",
+  "specs": {
+   "total_params": "1.1T",
+   "active_params": "55B",
+   "architecture": "Mixture-of-Experts (256 experts, 8 active/token + 1 shared)",
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "speed_standard": "400 tok/s (Bedrock)",
+   "speed_turbo": "2,200 tok/s (Turbo mode, preview)",
+   "pricing_input": 1.0,
+   "pricing_output": 3.0,
+   "pricing_cache_read": 0.03,
+   "benchmarks": {
+    "claim": "#1 entre modelos open-weight dos EUA em 7/7 benchmarks de coding (DeepSWE, FrontierSWE v2, Terminal-Bench 4.0, ProgramBench, FMR-Bench AI SWE, Ultra Long Horizon, Code Quality)",
+    "note": "Auto-relatado pelo fabricante"
+   },
+   "license": "Amazon Ergo Open-Weights License (uso comercial, fine-tune, redistribuição)",
+   "availability": "Amazon Bedrock, SageMaker AI, Hugging Face, Kiro"
+  },
+  "disclaimer": "Dados fornecidos pelo próprio fabricante (Amazon AWS). Não validados por benchmark independente (AI IQ, Artificial Analysis, LMArena). Performance real pode variar."
+ }
+}
