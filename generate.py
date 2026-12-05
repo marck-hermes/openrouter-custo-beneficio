@@ -855,27 +855,24 @@ function renderMfr() {
   for (const [id, data] of Object.entries(MFR)) {
     const s = data.specs || {};
     const b = data.benchmarks || {};
-    list.push({
-      id: id,
-      provider: id.split("/")[0],
-      specs: [
-        s.total_params ? `Total: ${s.total_params}` : null,
-        s.active_params ? `Ativos: ${s.active_params}` : null,
-        s.architecture ? s.architecture : null,
-        s.context_window ? `Contexto: ${s.context_window}` : null,
-        s.max_output ? `Saída máx: ${s.max_output}` : null,
-        s.speed_standard ? `Velocidade: ${s.speed_standard}` : null,
-        s.speed_turbo ? `Turbo: ${s.speed_turbo}` : null,
-        s.license ? `Licença: ${s.license}` : null,
-        s.availability ? `Onde: ${s.availability}` : null
-      ].filter(Boolean).join(" | "),
-      benchmarks: b.claim ? `${b.claim} (${b.note || "auto-relatado"})` : "—",
-      source: `<a href="${data.source}" target="_blank" rel="noopener">${data.source_label || data.source}</a>`
-    });
+    const specsArr = [];
+    if (s.total_params) specsArr.push("Total: " + s.total_params);
+    if (s.active_params) specsArr.push("Ativos: " + s.active_params);
+    if (s.architecture) specsArr.push(s.architecture);
+    if (s.context_window) specsArr.push("Contexto: " + s.context_window);
+    if (s.max_output) specsArr.push("Sa\u00edda m\u00e1x: " + s.max_output);
+    if (s.speed_standard) specsArr.push("Velocidade: " + s.speed_standard);
+    if (s.speed_turbo) specsArr.push("Turbo: " + s.speed_turbo);
+    if (s.license) specsArr.push("Licen\u00e7a: " + s.license);
+    if (s.availability) specsArr.push("Onde: " + s.availability);
+    const specs = specsArr.join(" | ");
+    const benchmarks = b.claim ? (b.claim + " (" + (b.note || "auto-relatado") + ")") : "\u2014";
+    const source = "<a href=\"" + data.source + "\" target=\"_blank\" rel=\"noopener\">" + (data.source_label || data.source) + "</a>";
+    list.push({ id: id, provider: id.split("/")[0], specs: specs, benchmarks: benchmarks, source: source });
   }
-  document.querySelector("#mfrTable tbody").innerHTML = list.map(r =>
-    `<tr><td>${r.id}</td><td>${r.provider}</td><td style="font-size:11px;line-height:1.4">${r.specs}</td><td style="font-size:11px;line-height:1.4">${r.benchmarks}</td><td>${r.source}</td></tr>`
-  ).join("");
+  document.querySelector("#mfrTable tbody").innerHTML = list.map(function(r) {
+    return "<tr><td>" + r.id + "</td><td>" + r.provider + "</td><td style=\"font-size:11px;line-height:1.4\">" + r.specs + "</td><td style=\"font-size:11px;line-height:1.4\">" + r.benchmarks + "</td><td>" + r.source + "</td></tr>";
+  }).join("");
 }
 renderMfr();
 
