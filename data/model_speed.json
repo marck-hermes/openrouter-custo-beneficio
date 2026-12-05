@@ -2016,10 +2016,10 @@
     "fetched_at": "2026-12-03T22:54:12"
   },
   "morph/morph-v3-large": {
-    "throughput_p50": 3635.0,
-    "latency_p50_ms": 226.0,
+    "throughput_p50": 3222.0,
+    "latency_p50_ms": 445.0,
     "provider": "Morph",
-    "fetched_at": "2026-11-26T00:01:32"
+    "fetched_at": "2026-12-05T18:57:41"
   },
   "qwen/qwen4-max": {
     "throughput_p50": 66.0,

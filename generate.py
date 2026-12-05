@@ -845,7 +845,7 @@ document.querySelectorAll("#exclTable th").forEach(th=>th.addEventListener("clic
   const k=th.dataset.e; if(!k) return;
   if(exclSort.k===k) exclSort.dir*=-1; else exclSort={k, dir:1};
   renderExcl();
-});
+}));
 renderExcl();
 
 // ---- tabela de dados do fabricante (sem AI IQ) ----
