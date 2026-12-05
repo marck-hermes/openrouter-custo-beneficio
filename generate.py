@@ -695,8 +695,6 @@ TMPL = r"""<!DOCTYPE html>
   pelo cache &mdash; comparavel entre modelos, ao contrario da media bruta de entrada e saida.
 </footer>
 <script>
-console.log("=== Dashboard script START ===");
-console.log("DATA length:", typeof DATA !== 'undefined' ? DATA.length : 'UNDEFINED');
 const DATA = __DATA__;
 const MED_CU = __MED__;
 const N_GRADED = __N__;
@@ -1063,10 +1061,6 @@ document.getElementById("btnNoCache").addEventListener("click", ()=>setMix(0, 3)
 document.getElementById("btnCacheMax").addEventListener("click", ()=>setMix(95, 0.5));
 
 refreshAll();
-console.log("=== Dashboard script END ===");
-console.log("stTotal:", document.getElementById("stTotal")?.textContent);
-console.log("stGraded:", document.getElementById("stGraded")?.textContent);
-console.log("stFree:", document.getElementById("stFree")?.textContent);
 </script>
 </body>
 </html>
