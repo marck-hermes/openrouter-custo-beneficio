@@ -296,6 +296,29 @@ def step_manufacturer_data():
                 "availability": "Amazon Bedrock, SageMaker AI, Hugging Face, Kiro"
             },
             "disclaimer": "Dados fornecidos pelo próprio fabricante (Amazon AWS). Não validados por benchmark independente (AI IQ, Artificial Analysis, LMArena). Performance real pode variar."
+        },
+        "minimax/minimax-m4": {
+            "source": "minimax.io/blog/m4",
+            "source_label": "MiniMax (fabricante)",
+            "specs": {
+                "total_params": "2.74T",
+                "active_params": "66B",
+                "architecture": "Mixture-of-Experts (MSA2 sparse attention, MFlashKV SSD offloading, natively multimodal text+image+video)",
+                "context_window": "1M tokens",
+                "max_output": "128K tokens (estimado)",
+                "speed_standard": "Alta throughput no Ascend 950DT (superior a modelos menores em GB300)",
+                "speed_turbo": "8x decoding throughput vs versão anterior (MSA2 + MFlashKV)",
+                "pricing_input": 0.8,
+                "pricing_output": 3.1,
+                "pricing_cache_read": "não publicado",
+                "benchmarks": {
+                    "claim": "Fronteira de inteligência entre modelos open-weight e chineses; competitivo em long-horizon coding e tarefas agenticas (MOPD multi-teacher distillation)",
+                    "note": "Auto-relatado pelo fabricante (MiniMax Research)"
+                },
+                "license": "Open-weight (pesos a serem liberados; ver github.com/MiniMax-AI/MiniMax-M4)",
+                "availability": "OpenRouter, Hugging Face (em breve), MiniMax API"
+            },
+            "disclaimer": "Dados fornecidos pelo próprio fabricante (MiniMax). Não validados por benchmark independente (AI IQ, Artificial Analysis, LMArena). Performance real pode variar."
         }
     }
     (DATA / "manufacturer_data.json").write_text(json.dumps(manufacturer_data, ensure_ascii=False, indent=1), encoding="utf-8")
