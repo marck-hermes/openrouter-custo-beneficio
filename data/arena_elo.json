@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-06T10:29:33.002039",
+  "fetched_at": "2026-12-10T00:00:42.671808",
   "models": {
     "gemini4carbon": {
       "rating": 1526.5,
@@ -8,9 +8,9 @@
       "name": "Gemini 4 Carbon (High)",
       "coding_rating": 1567.4,
       "coding_rank": 1,
-      "agent_score": 0.204,
+      "agent_score": 0.206,
       "agent_rank": 4,
-      "sessions": 50167
+      "sessions": 50079
     },
     "gemini4argon": {
       "rating": 1519.8,
@@ -19,9 +19,9 @@
       "name": "Gemini 4 Argon (High)",
       "coding_rating": 1553.6,
       "coding_rank": 3,
-      "agent_score": 0.131,
-      "agent_rank": 13,
-      "sessions": 40498
+      "agent_score": 0.13,
+      "agent_rank": 12,
+      "sessions": 40573
     },
     "gemini4neon": {
       "rating": 1512.2,
@@ -30,9 +30,9 @@
       "name": "Gemini 4 Neon (High)",
       "coding_rating": 1558.3,
       "coding_rank": 2,
-      "agent_score": 0.213,
+      "agent_score": 0.214,
       "agent_rank": 3,
-      "sessions": 9712
+      "sessions": 9696
     },
     "musewonder": {
       "rating": 1511.9,
@@ -41,9 +41,9 @@
       "name": "Muse Wonder (Max)",
       "coding_rating": 1549.2,
       "coding_rank": 6,
-      "agent_score": 0.003,
-      "agent_rank": 32,
-      "sessions": 13252
+      "agent_score": 0.002,
+      "agent_rank": 34,
+      "sessions": 13313
     },
     "claudeopus5.5": {
       "rating": 1507.0,
@@ -52,9 +52,9 @@
       "name": "Claude Opus 5.5 (High)",
       "coding_rating": 1547.1,
       "coding_rank": 9,
-      "agent_score": 0.175,
-      "agent_rank": 7,
-      "sessions": 18740
+      "agent_score": 0.179,
+      "agent_rank": 6,
+      "sessions": 18733
     },
     "claudefable5": {
       "rating": 1504.1,
@@ -64,8 +64,8 @@
       "coding_rating": 1551.3,
       "coding_rank": 4,
       "agent_score": 0.078,
-      "agent_rank": 20,
-      "sessions": 44007
+      "agent_rank": 21,
+      "sessions": 31537
     },
     "claudeopus4.6": {
       "rating": 1496.5,
@@ -82,9 +82,9 @@
       "name": "Claude Fable 5.2 (Max)",
       "coding_rating": 1525.4,
       "coding_rank": 31,
-      "agent_score": 0.334,
+      "agent_score": 0.332,
       "agent_rank": 1,
-      "sessions": 9146
+      "sessions": 9175
     },
     "claudefable5.1": {
       "rating": 1502.1,
@@ -93,9 +93,9 @@
       "name": "Claude Fable 5.1 (Max)",
       "coding_rating": 1534.1,
       "coding_rank": 19,
-      "agent_score": 0.172,
+      "agent_score": 0.173,
       "agent_rank": 8,
-      "sessions": 11685
+      "sessions": 11706
     },
     "claudeopus4.7": {
       "rating": 1494.0,
@@ -112,9 +112,9 @@
       "name": "Gemini 3.8 Flash (High)",
       "coding_rating": 1529.9,
       "coding_rank": 25,
-      "agent_score": 0.02,
+      "agent_score": 0.022,
       "agent_rank": 28,
-      "sessions": 36303
+      "sessions": 36286
     },
     "musespark1.3": {
       "rating": 1497.8,
@@ -125,7 +125,7 @@
       "coding_rank": 18,
       "agent_score": 0.011,
       "agent_rank": 30,
-      "sessions": 62059
+      "sessions": 62058
     },
     "musespark1.2": {
       "rating": 1492.8,
@@ -134,9 +134,9 @@
       "name": "Muse Spark 1.2 (xHigh)",
       "coding_rating": 1540.8,
       "coding_rank": 13,
-      "agent_score": -0.12,
-      "agent_rank": 68,
-      "sessions": 44459
+      "agent_score": -0.119,
+      "agent_rank": 65,
+      "sessions": 40266
     },
     "musespark1.1": {
       "rating": 1491.2,
@@ -146,8 +146,8 @@
       "coding_rating": 1533.5,
       "coding_rank": 20,
       "agent_score": -0.121,
-      "agent_rank": 69,
-      "sessions": 126621
+      "agent_rank": 66,
+      "sessions": 94669
     },
     "gemini4hydrogen": {
       "rating": 1490.1,
@@ -156,9 +156,9 @@
       "name": "Gemini 4 Hydrogen (High)",
       "coding_rating": 1514.1,
       "coding_rank": 53,
-      "agent_score": 0.162,
+      "agent_score": 0.164,
       "agent_rank": 9,
-      "sessions": 12077
+      "sessions": 12057
     },
     "gemini3.7flash": {
       "rating": 1489.7,
@@ -168,8 +168,8 @@
       "coding_rating": 1520.7,
       "coding_rank": 37,
       "agent_score": -0.04,
-      "agent_rank": 53,
-      "sessions": 49149
+      "agent_rank": 50,
+      "sessions": 45035
     },
     "claudeopus5": {
       "rating": 1489.7,
@@ -178,9 +178,9 @@
       "name": "Claude Opus 5 (High)",
       "coding_rating": 1532.1,
       "coding_rank": 23,
-      "agent_score": 0.079,
-      "agent_rank": 19,
-      "sessions": 27165
+      "agent_score": 0.078,
+      "agent_rank": 20,
+      "sessions": 19249
     },
     "musespark": {
       "rating": 1489.4,
@@ -197,9 +197,9 @@
       "name": "Kimi K3 (Max)",
       "coding_rating": 1537.3,
       "coding_rank": 16,
-      "agent_score": -0.005,
-      "agent_rank": 42,
-      "sessions": 137720
+      "agent_score": -0.003,
+      "agent_rank": 40,
+      "sessions": 103260
     },
     "gemini3.1propreview": {
       "rating": 1486.7,
@@ -208,9 +208,9 @@
       "name": "Gemini 3.1 Pro Preview",
       "coding_rating": 1520.4,
       "coding_rank": 39,
-      "agent_score": -0.061,
-      "agent_rank": 58,
-      "sessions": 85205
+      "agent_score": -0.062,
+      "agent_rank": 55,
+      "sessions": 46169
     },
     "gemini3pro": {
       "rating": 1485.8,
@@ -227,9 +227,9 @@
       "name": "GPT-5.6 Sol (xHigh)",
       "coding_rating": 1533.0,
       "coding_rank": 22,
-      "agent_score": 0.044,
+      "agent_score": 0.042,
       "agent_rank": 26,
-      "sessions": 37902
+      "sessions": 29474
     },
     "qwen3.8": {
       "rating": 1483.5,
@@ -238,9 +238,9 @@
       "name": "Qwen3.8-Max",
       "coding_rating": 1523.8,
       "coding_rank": 34,
-      "agent_score": -0.012,
-      "agent_rank": 44,
-      "sessions": 63451
+      "agent_score": -0.01,
+      "agent_rank": 42,
+      "sessions": 60182
     },
     "kimik3.1pro": {
       "rating": 1483.1,
@@ -249,9 +249,9 @@
       "name": "Kimi K3.1 Pro (Max)",
       "coding_rating": 1534.9,
       "coding_rank": 17,
-      "agent_score": 0.046,
+      "agent_score": 0.049,
       "agent_rank": 25,
-      "sessions": 19109
+      "sessions": 19120
     },
     "gemini3.6flash": {
       "rating": 1482.5,
@@ -270,7 +270,7 @@
       "coding_rank": 12,
       "agent_score": 0.137,
       "agent_rank": 10,
-      "sessions": 24789
+      "sessions": 24828
     },
     "claudeopus4.8": {
       "rating": 1474.0,
@@ -287,9 +287,9 @@
       "name": "MiMo-V2.6-Pro",
       "coding_rating": 1539.4,
       "coding_rank": 15,
-      "agent_score": 0.001,
-      "agent_rank": 36,
-      "sessions": 45255
+      "agent_score": 0.002,
+      "agent_rank": 35,
+      "sessions": 46705
     },
     "gpt5.5": {
       "rating": 1476.2,
@@ -297,10 +297,7 @@
       "votes": 69649,
       "name": "GPT-5.5",
       "coding_rating": 1510.1,
-      "coding_rank": 67,
-      "agent_score": -0.036,
-      "agent_rank": 50,
-      "sessions": 79092
+      "coding_rank": 67
     },
     "glm5.3": {
       "rating": 1481.1,
@@ -309,9 +306,9 @@
       "name": "GLM-5.3 (Max)",
       "coding_rating": 1522.9,
       "coding_rank": 36,
-      "agent_score": -0.004,
+      "agent_score": -0.007,
       "agent_rank": 41,
-      "sessions": 65018
+      "sessions": 64960
     },
     "gemini3.5flash": {
       "rating": 1478.2,
@@ -328,9 +325,9 @@
       "name": "GLM-5.3-Flash",
       "coding_rating": 1527.0,
       "coding_rank": 30,
-      "agent_score": -0.053,
-      "agent_rank": 55,
-      "sessions": 71894
+      "agent_score": -0.056,
+      "agent_rank": 53,
+      "sessions": 71901
     },
     "gpt6astra": {
       "rating": 1475.4,
@@ -339,9 +336,9 @@
       "name": "GPT-6 Astra (Max)",
       "coding_rating": 1548.0,
       "coding_rank": 7,
-      "agent_score": 0.181,
-      "agent_rank": 5,
-      "sessions": 11837
+      "agent_score": 0.177,
+      "agent_rank": 7,
+      "sessions": 11862
     },
     "gpt5.2chat": {
       "rating": 1475.3,
@@ -358,9 +355,9 @@
       "name": "GLM-5.2 (Max)",
       "coding_rating": 1515.5,
       "coding_rank": 51,
-      "agent_score": -0.013,
-      "agent_rank": 45,
-      "sessions": 83687
+      "agent_score": -0.016,
+      "agent_rank": 44,
+      "sessions": 56907
     },
     "gpt5.4": {
       "rating": 1464.9,
@@ -368,10 +365,7 @@
       "votes": 66878,
       "name": "GPT-5.4",
       "coding_rating": 1511.0,
-      "coding_rank": 63,
-      "agent_score": -0.014,
-      "agent_rank": 47,
-      "sessions": 78316
+      "coding_rank": 63
     },
     "grok4.20beta1": {
       "rating": 1474.7,
@@ -396,9 +390,9 @@
       "name": "GPT-6.1 Terra (Max)",
       "coding_rating": 1540.6,
       "coding_rank": 14,
-      "agent_score": 0.052,
+      "agent_score": 0.051,
       "agent_rank": 24,
-      "sessions": 60637
+      "sessions": 62864
     },
     "qwen3.7preview": {
       "rating": 1473.7,
@@ -431,9 +425,9 @@
       "name": "Claude Sonnet 5.5 (xHigh)",
       "coding_rating": 1516.0,
       "coding_rank": 50,
-      "agent_score": 0.09,
+      "agent_score": 0.084,
       "agent_rank": 18,
-      "sessions": 8882
+      "sessions": 8917
     },
     "gemini3flash": {
       "rating": 1458.2,
@@ -475,8 +469,8 @@
       "coding_rating": 1517.7,
       "coding_rank": 46,
       "agent_score": -0.037,
-      "agent_rank": 51,
-      "sessions": 37462
+      "agent_rank": 48,
+      "sessions": 31412
     },
     "ernie5.1": {
       "rating": 1467.3,
@@ -493,9 +487,9 @@
       "name": "GPT-6.2 Astra (Max)",
       "coding_rating": 1516.3,
       "coding_rank": 48,
-      "agent_score": 0.135,
-      "agent_rank": 11,
-      "sessions": 7937
+      "agent_score": 0.127,
+      "agent_rank": 13,
+      "sessions": 7970
     },
     "mimov2.5pro": {
       "rating": 1466.3,
@@ -505,8 +499,8 @@
       "coding_rating": 1520.3,
       "coding_rank": 40,
       "agent_score": -0.134,
-      "agent_rank": 71,
-      "sessions": 43430
+      "agent_rank": 68,
+      "sessions": 28581
     },
     "grok4.5": {
       "rating": 1465.6,
@@ -547,9 +541,9 @@
       "name": "GPT-6.2 Sol (Max)",
       "coding_rating": 1513.9,
       "coding_rank": 56,
-      "agent_score": 0.114,
-      "agent_rank": 14,
-      "sessions": 7158
+      "agent_score": 0.109,
+      "agent_rank": 15,
+      "sessions": 7199
     },
     "deepseekv4pro": {
       "rating": 1458.0,
@@ -558,9 +552,9 @@
       "name": "DeepSeek-V4-Pro",
       "coding_rating": 1500.6,
       "coding_rank": 86,
-      "agent_score": -0.027,
-      "agent_rank": 49,
-      "sessions": 5512
+      "agent_score": -0.026,
+      "agent_rank": 46,
+      "sessions": 5511
     },
     "kimik2.6": {
       "rating": 1461.0,
@@ -577,9 +571,9 @@
       "name": "Claude Sonnet 5 (High)",
       "coding_rating": 1519.3,
       "coding_rank": 41,
-      "agent_score": 0.011,
+      "agent_score": 0.01,
       "agent_rank": 31,
-      "sessions": 37860
+      "sessions": 25079
     },
     "qwen3.6preview": {
       "rating": 1459.8,
@@ -596,9 +590,9 @@
       "name": "GPT-6 Sol (Max)",
       "coding_rating": 1518.7,
       "coding_rank": 42,
-      "agent_score": 0.075,
-      "agent_rank": 21,
-      "sessions": 10832
+      "agent_score": 0.079,
+      "agent_rank": 19,
+      "sessions": 10873
     },
     "glm5": {
       "rating": 1457.2,
@@ -615,9 +609,9 @@
       "name": "Grok 4.6 (High)",
       "coding_rating": 1508.5,
       "coding_rank": 69,
-      "agent_score": -0.0,
+      "agent_score": 0.0,
       "agent_rank": 37,
-      "sessions": 21370
+      "sessions": 21365
     },
     "dolaseed2.0pro": {
       "rating": 1456.7,
@@ -643,8 +637,8 @@
       "coding_rating": 1504.5,
       "coding_rank": 76,
       "agent_score": -0.095,
-      "agent_rank": 63,
-      "sessions": 28535
+      "agent_rank": 61,
+      "sessions": 20170
     },
     "qwen3.7plus": {
       "rating": 1455.4,
@@ -653,9 +647,9 @@
       "name": "Qwen3.7-Plus",
       "coding_rating": 1500.2,
       "coding_rank": 88,
-      "agent_score": -0.107,
-      "agent_rank": 66,
-      "sessions": 22812
+      "agent_score": -0.109,
+      "agent_rank": 63,
+      "sessions": 15284
     },
     "gpt5.1": {
       "rating": 1438.5,
@@ -689,8 +683,8 @@
       "coding_rating": 1502.9,
       "coding_rank": 81,
       "agent_score": -0.051,
-      "agent_rank": 54,
-      "sessions": 40047
+      "agent_rank": 51,
+      "sessions": 36100
     },
     "gemma431b": {
       "rating": 1452.2,
@@ -731,9 +725,9 @@
       "name": "Step 5 Preview",
       "coding_rating": 1504.2,
       "coding_rank": 78,
-      "agent_score": -0.057,
-      "agent_rank": 57,
-      "sessions": 12838
+      "agent_score": -0.058,
+      "agent_rank": 54,
+      "sessions": 12852
     },
     "ernie5.0preview": {
       "rating": 1448.9,
@@ -750,9 +744,9 @@
       "name": "MiMo-V2.6-Flash",
       "coding_rating": 1510.8,
       "coding_rank": 64,
-      "agent_score": -0.021,
-      "agent_rank": 48,
-      "sessions": 35337
+      "agent_score": -0.02,
+      "agent_rank": 45,
+      "sessions": 37869
     },
     "mimov2pro": {
       "rating": 1448.0,
@@ -801,7 +795,7 @@
       "name": "Grok 4.7 (xHigh)",
       "coding_rating": 1491.9,
       "coding_rank": 98,
-      "agent_score": 0.015,
+      "agent_score": 0.014,
       "agent_rank": 29,
       "sessions": 14129
     },
@@ -812,9 +806,9 @@
       "name": "Inkling",
       "coding_rating": 1494.5,
       "coding_rank": 96,
-      "agent_score": -0.232,
-      "agent_rank": 76,
-      "sessions": 40979
+      "agent_score": -0.229,
+      "agent_rank": 73,
+      "sessions": 24803
     },
     "gpt6luna": {
       "rating": 1443.0,
@@ -823,9 +817,9 @@
       "name": "GPT-6 Luna (Max)",
       "coding_rating": 1504.0,
       "coding_rank": 79,
-      "agent_score": -0.001,
+      "agent_score": -0.0,
       "agent_rank": 38,
-      "sessions": 191962
+      "sessions": 195746
     },
     "qwen3.6plus": {
       "rating": 1442.8,
@@ -930,9 +924,9 @@
       "name": "MiniMax-M3",
       "coding_rating": 1491.3,
       "coding_rank": 100,
-      "agent_score": -0.13,
-      "agent_rank": 70,
-      "sessions": 41114
+      "agent_score": -0.131,
+      "agent_rank": 67,
+      "sessions": 27324
     },
     "mimov2.5": {
       "rating": 1433.7,
@@ -949,9 +943,9 @@
       "name": "Beam 1.0 501B A23B",
       "coding_rating": 1504.8,
       "coding_rank": 74,
-      "agent_score": -0.108,
-      "agent_rank": 67,
-      "sessions": 9438
+      "agent_score": -0.115,
+      "agent_rank": 64,
+      "sessions": 9421
     },
     "gemini3.1flashlitepreview": {
       "rating": 1433.1,
@@ -1000,9 +994,9 @@
       "name": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
       "coding_rating": 1473.6,
       "coding_rank": 129,
-      "agent_score": -0.23,
-      "agent_rank": 75,
-      "sessions": 11521
+      "agent_score": -0.235,
+      "agent_rank": 74,
+      "sessions": 5471
     },
     "amazonnovaexperimentalchat": {
       "rating": 1363.4,
@@ -1027,9 +1021,9 @@
       "name": "Mistral Medium 3.5",
       "coding_rating": 1478.1,
       "coding_rank": 124,
-      "agent_score": -0.162,
-      "agent_rank": 73,
-      "sessions": 11782
+      "agent_score": -0.155,
+      "agent_rank": 69,
+      "sessions": 9449
     },
     "claudeopus4": {
       "rating": 1414.2,
@@ -1078,9 +1072,9 @@
       "name": "Mistral Large 4",
       "coding_rating": 1486.9,
       "coding_rank": 110,
-      "agent_score": -0.087,
-      "agent_rank": 62,
-      "sessions": 4863
+      "agent_score": -0.088,
+      "agent_rank": 59,
+      "sessions": 4875
     },
     "qwen3": {
       "rating": 1402.0,
@@ -1114,8 +1108,8 @@
       "coding_rating": 1487.7,
       "coding_rank": 108,
       "agent_score": 0.002,
-      "agent_rank": 34,
-      "sessions": 27139
+      "agent_rank": 33,
+      "sessions": 27349
     },
     "kimik2preview": {
       "rating": 1418.1,
@@ -1156,9 +1150,9 @@
       "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
       "coding_rating": 1459.8,
       "coding_rank": 150,
-      "agent_score": -0.202,
-      "agent_rank": 74,
-      "sessions": 40400
+      "agent_score": -0.205,
+      "agent_rank": 71,
+      "sessions": 40892
     },
     "minim2.7": {
       "rating": 1414.8,
@@ -1207,9 +1201,9 @@
       "name": "Inkling 2 Small",
       "coding_rating": 1485.8,
       "coding_rank": 113,
-      "agent_score": 0.003,
-      "agent_rank": 33,
-      "sessions": 33516
+      "agent_score": 0.002,
+      "agent_rank": 32,
+      "sessions": 33512
     },
     "grok3preview": {
       "rating": 1411.2,
@@ -1266,9 +1260,9 @@
       "name": "Inkling-Small",
       "coding_rating": 1472.3,
       "coding_rank": 131,
-      "agent_score": -0.232,
-      "agent_rank": 77,
-      "sessions": 12959
+      "agent_score": -0.225,
+      "agent_rank": 72,
+      "sessions": 9596
     },
     "gemini2.5flashpreview": {
       "rating": 1403.0,
@@ -1413,9 +1407,9 @@
       "name": "Solar Pro 4",
       "coding_rating": 1461.3,
       "coding_rank": 148,
-      "agent_score": -0.278,
-      "agent_rank": 78,
-      "sessions": 9483
+      "agent_score": -0.27,
+      "agent_rank": 75,
+      "sessions": 8026
     },
     "qwen3coderinstruct": {
       "rating": 1387.4,
@@ -1536,9 +1530,9 @@
       "name": "Inkling 2 Mini",
       "coding_rating": 1471.2,
       "coding_rank": 136,
-      "agent_score": -0.098,
-      "agent_rank": 64,
-      "sessions": 4092
+      "agent_score": -0.089,
+      "agent_rank": 60,
+      "sessions": 4113
     },
     "gemma327bit": {
       "rating": 1365.4,

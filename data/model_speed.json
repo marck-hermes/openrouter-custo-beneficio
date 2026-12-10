@@ -2188,5 +2188,71 @@
     "latency_p50_ms": 9551.0,
     "provider": "Stealth",
     "fetched_at": "2026-12-05T17:28:20"
+  },
+  "meta/muse-ember-1.1:free": {
+    "throughput_p50": 255.0,
+    "latency_p50_ms": 2160.0,
+    "provider": "Meta",
+    "fetched_at": "2026-12-10T00:00:42"
+  },
+  "qwen/qwen4-35b-a3b:tee": {
+    "throughput_p50": 92.0,
+    "latency_p50_ms": 3414.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:42"
+  },
+  "amazon/ergo-1.0:tee": {
+    "throughput_p50": 26.5,
+    "latency_p50_ms": 6667.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:43"
+  },
+  "thinkingmachines/inkling-2-mini:tee": {
+    "throughput_p50": 67.0,
+    "latency_p50_ms": 2388.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:43"
+  },
+  "inclusionai/ling-3.2-flash": {
+    "throughput_p50": 62.0,
+    "latency_p50_ms": 585.0,
+    "provider": "DeepInfra",
+    "fetched_at": "2026-12-10T00:00:44"
+  },
+  "baidu/ernie-5.5-flash-preview": {
+    "throughput_p50": 124.0,
+    "latency_p50_ms": 1142.0,
+    "provider": "Baidu",
+    "fetched_at": "2026-12-10T00:00:44"
+  },
+  "qwen/qwen3.8-27b:tee": {
+    "throughput_p50": 22.0,
+    "latency_p50_ms": 2188.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:50"
+  },
+  "qwen/qwen3.6-27b:tee": {
+    "throughput_p50": 81.0,
+    "latency_p50_ms": 1705.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:54"
+  },
+  "z-ai/glm-5.1:tee": {
+    "throughput_p50": 11.0,
+    "latency_p50_ms": 77001.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:55"
+  },
+  "google/gemma-4-26b-a4b-it:tee": {
+    "throughput_p50": 43.5,
+    "latency_p50_ms": 3764.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:55"
+  },
+  "google/gemma-4-31b-it:tee": {
+    "throughput_p50": 10.5,
+    "latency_p50_ms": 20167.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T00:00:55"
   }
 }
