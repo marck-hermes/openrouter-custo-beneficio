@@ -435,6 +435,18 @@ TMPL = r"""<!DOCTYPE html>
   .muted{color:#8a97a5}
   .rowlink{cursor:pointer}
   .rowlink:hover td{background:#f2f7ff}
+  .favstar{cursor:pointer;font-size:14px;line-height:1;user-select:none;opacity:.28;transition:opacity .12s,transform .12s;
+           display:inline-block;width:16px;text-align:center;vertical-align:middle;margin-right:3px}
+  .favstar:hover{opacity:.8;transform:scale(1.2)}
+  .favstar.on{opacity:1}
+  tr.is-fav td{background:#fffbe8}
+  tr.is-fav:hover td{background:#fff4cc}
+  tr.is-fav td:first-child{box-shadow:inset 3px 0 0 #ffc400}
+  .favbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:12.5px;color:#5b6b7c}
+  .favbar b{color:#8a5a00}
+  .favbar button{padding:4px 9px;border:1px solid #e3c96b;background:#fffbe8;color:#8a5a00;
+                 border-radius:6px;font-size:12px;cursor:pointer}
+  .favbar button:hover{background:#fff4cc}
   .sortbtn{padding:7px 12px;border:1px solid #0b5fff;background:#fff;color:#0b5fff;border-radius:6px;
            font-size:13px;cursor:pointer;margin-bottom:12px}
   .sortbtn.armed{background:#0b5fff;color:#fff}
@@ -655,8 +667,17 @@ TMPL = r"""<!DOCTYPE html>
     <h2>Todos os modelos (IQ &ge; 100)</h2>
     <p class="sub">Clique no cabecalho para ordenar; "&#65291; 2&ordf; coluna" ou Shift+clique para uma segunda
     ordenacao (no celular, toque e segure). Clique na linha para o detalhe.
+    <b>&#11088;</b> fixa o modelo no topo da tabela e ele continua aparecendo mesmo quando nao passa nos filtros.
     O universo inteiro ja e IQ &ge; 100 &mdash; os abaixo do corte estao listados no card acima.</p>
     <button class="sortbtn" id="multiBtn" type="button">&#65291; 2&ordf; coluna</button>
+    <div class="favbar" id="favBar">
+      <span>&#11088; <b id="favCount">0</b> favorito(s)</span>
+      <span class="muted">clique na estrela para fixar um modelo no topo</span>
+      <label class="check" style="padding-bottom:0;font-size:12.5px">
+        <input id="fOnlyFav" type="checkbox"><span>Só favoritos</span>
+      </label>
+      <button id="favClear" type="button">Limpar favoritos</button>
+    </div>
     <div class="filters" style="margin-bottom:12px">
       <div><label>Buscar</label><input id="fSearch" type="text" placeholder="nome, id ou provedor" style="width:190px"></div>
       <div><label>Provedor</label><select id="fProvider"><option value="">Todos</option></select></div>
@@ -948,6 +969,25 @@ const providers=[...new Set(DATA.map(r=>r.provider))].sort();
 document.getElementById("fProvider").innerHTML += providers.map(p=>"<option>"+p+"</option>").join("");
 let sorts=[{key:"cu",dir:-1}];
 const numCols=[2,3,4,5,6,7,8,9,10];
+
+// ---- favoritos (persistidos no localStorage do navegador) ----
+const FAV_KEY="orcb_favoritos_v1";
+let favs=(()=>{ try{ const a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");
+  return Array.isArray(a)?a.filter(x=>typeof x==="string"):[]; }catch(e){ return []; } })();
+function saveFavs(){ try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} }
+function favCount(){
+  const ids=new Set(DATA.map(r=>r.id));
+  return favs.filter(id=>ids.has(id)).length;
+}
+function updateFavCount(){
+  const el=document.getElementById("favCount");
+  if(el) el.textContent=favCount();
+}
+function toggleFav(id){
+  const i=favs.indexOf(id);
+  if(i>=0) favs.splice(i,1); else favs.push(id);
+  saveFavs(); updateFavCount(); applyFilters();
+}
 function applyFilters(){
   const q=document.getElementById("fSearch").value.toLowerCase();
   const prov=document.getElementById("fProvider").value;
@@ -955,7 +995,9 @@ function applyFilters(){
   const maxCost=parseFloat(document.getElementById("fMaxCost").value);
   const onlyFree=document.getElementById("fFree").checked;
   const needTools=document.getElementById("fTools").checked;
-  let list=DATA.filter(r=>{
+  const onlyFav=document.getElementById("fOnlyFav").checked;
+  const favSet=new Set(favs);
+  function matches(r){
     if(q && !(r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.provider.toLowerCase().includes(q))) return false;
     if(prov && r.provider!==prov) return false;
     if(!isNaN(minCu) && (r.cu==null||r.cu<minCu)) return false;
@@ -963,8 +1005,15 @@ function applyFilters(){
     if(onlyFree && !r.free) return false;
     if(needTools && !r.tools) return false;
     return true;
-  });
+  }
+  // Favoritos entram SEMPRE (ignoram os filtros), exceto quando "so favoritos" esta ligado.
+  // Com "so favoritos" ligado, a lista e apenas os favoritos.
+  let list=onlyFav
+    ? DATA.filter(r=>favSet.has(r.id))
+    : DATA.filter(r=>favSet.has(r.id)||matches(r));
   list.sort((a,b)=>{
+    const fa=favSet.has(a.id)?1:0, fb=favSet.has(b.id)?1:0;
+    if(fa!==fb) return fb-fa;            // favoritos primeiro
     for(const s of sorts){
       const av=a[s.key], bv=b[s.key];
       if(av==null&&bv==null) continue;
@@ -975,6 +1024,7 @@ function applyFilters(){
     return 0;
   });
   document.getElementById("stShown").textContent=list.length;
+  updateFavCount();
   showFlex = document.getElementById("fFlex").checked;
   applyMix();
   const labels={name:"Modelo",provider:"Provedor",cu:"Agente",iq:"IQ",code:"Codigo",rel:"Confiab.",
@@ -989,7 +1039,9 @@ function applyFilters(){
   document.querySelector("#mainTable tbody").innerHTML=list.map(r=>{
     const flexBadge = r.flexIn ? " <span class='tag flex' title='Flex tier: input US$ "+fmt(r.flexIn,2)+"/1M, output US$ "+fmt(r.flexOut,2)+"/1M, cache read US$ "+fmt(r.flexCache,3)+"/1M (via "+(r.flexProvider||"provider")+"). Use service_tier: flex ou :floor no model ID.'>\u26A1 Flex</span>" : "";
     const pr = getPrices(r);
-    const cells=[r.name+(r.free?" <span class='tag'>FREE</span>":"")+(r.rmand?" <span class='warn'>R</span>":"")+(r.cacheEst?" <span class='warn' title='sem preco de cache publicado; custo usa a entrada como pior caso'>cache~</span>":"")+flexBadge,
+    const isFav = favSet.has(r.id);
+    const star = "<span class='favstar"+(isFav?" on":"")+"' data-fav='"+r.id+"' title='"+(isFav?"Remover dos favoritos":"Fixar no topo (ignora filtros)")+"'>"+(isFav?"\u2b50":"\u2606")+"</span>";
+    const cells=[star+r.name+(r.free?" <span class='tag'>FREE</span>":"")+(r.rmand?" <span class='warn'>R</span>":"")+(r.cacheEst?" <span class='warn' title='sem preco de cache publicado; custo usa a entrada como pior caso'>cache~</span>":"")+flexBadge,
       r.provider,fmt(r.cu,0),fmt(r.iq,0),fmt(r.code,0),fmt(r.rel,0),
       fmtC(r.costNow),fmtP(r.per1mNow),fmt(pr.in,4),fmt(pr.out,4),fmt(r.ctx,0),
       modalityIcons(r.modality)];
@@ -997,11 +1049,24 @@ function applyFilters(){
       const cls=[numCols.includes(i)?"num":"",colIdxs.has(i)?"sorted":""].filter(Boolean).join(" ");
       return cls?"<td class='"+cls+"'>"+c+"</td>":"<td>"+c+"</td>";
     }).join("");
-    return "<tr class='rowlink' data-id='"+r.id+"'>"+tds+"</tr>";
+    return "<tr class='rowlink"+(isFav?" is-fav":"")+"' data-id='"+r.id+"'>"+tds+"</tr>";
   }).join("");
 }
-["fSearch","fProvider","fMinCu","fMaxCost","fFree","fTools","fFlex"].forEach(id=>
+["fSearch","fProvider","fMinCu","fMaxCost","fFree","fTools","fFlex","fOnlyFav"].forEach(id=>
   document.getElementById(id).addEventListener("input",applyFilters));
+
+// Clique na estrela: alterna favorito e nao abre o detalhe (stopPropagation)
+document.querySelector("#mainTable tbody").addEventListener("click",e=>{
+  const st=e.target.closest(".favstar");
+  if(!st) return;
+  e.preventDefault(); e.stopPropagation();
+  toggleFav(st.dataset.fav);
+});
+document.getElementById("favClear").addEventListener("click",()=>{
+  if(!favs.length) return;
+  if(!confirm("Remover todos os "+favs.length+" favoritos?")) return;
+  favs=[]; saveFavs(); updateFavCount(); applyFilters();
+});
 
 let multiArmed=false;
 const multiBtn=document.getElementById("multiBtn");

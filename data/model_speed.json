@@ -24,16 +24,16 @@
     "fetched_at": "2026-12-03T00:01:11"
   },
   "nvidia/nemotron-3.5-super-vl:free": {
-    "throughput_p50": 79.0,
-    "latency_p50_ms": 1104.0,
+    "throughput_p50": 107.0,
+    "latency_p50_ms": 986.0,
     "provider": "Nvidia",
-    "fetched_at": "2026-12-03T00:01:16"
+    "fetched_at": "2026-12-10T19:49:08"
   },
   "nvidia/nemotron-3.5-lightning:free": {
-    "throughput_p50": 112.0,
-    "latency_p50_ms": 451.0,
+    "throughput_p50": 100.0,
+    "latency_p50_ms": 453.0,
     "provider": "Nvidia",
-    "fetched_at": "2026-12-03T00:01:28"
+    "fetched_at": "2026-12-10T19:49:23"
   },
   "nvidia/nemotron-3-ultra-550b-a55b:free": {
     "throughput_p50": 48.0,
@@ -48,10 +48,10 @@
     "fetched_at": "2026-11-13T23:01:32"
   },
   "liquid/lfm-3-1.7b:free": {
-    "throughput_p50": 160.0,
-    "latency_p50_ms": 396.0,
+    "throughput_p50": 259.0,
+    "latency_p50_ms": 236.0,
     "provider": "Liquid",
-    "fetched_at": "2026-12-03T00:01:12"
+    "fetched_at": "2026-12-10T19:49:03"
   },
   "recursive/flint-v1.0:free": {
     "throughput_p50": 28.0,
@@ -138,16 +138,16 @@
     "fetched_at": "2026-12-03T22:53:36"
   },
   "google/gemini-3.8-flash": {
-    "throughput_p50": 104.0,
-    "latency_p50_ms": 3502.0,
+    "throughput_p50": 131.0,
+    "latency_p50_ms": 1736.0,
     "provider": "Google",
-    "fetched_at": "2026-12-03T00:01:24"
+    "fetched_at": "2026-12-10T19:49:19"
   },
   "google/gemini-4-carbon": {
-    "throughput_p50": 71.0,
-    "latency_p50_ms": 4167.0,
+    "throughput_p50": 65.0,
+    "latency_p50_ms": 4708.0,
     "provider": "Google AI Studio",
-    "fetched_at": "2026-12-03T00:01:11"
+    "fetched_at": "2026-12-10T19:49:02"
   },
   "deepseek/deepseek-v4-pro": {
     "throughput_p50": 85.0,
@@ -156,10 +156,10 @@
     "fetched_at": "2026-12-03T22:53:46"
   },
   "deepseek/deepseek-v4.1-flash": {
-    "throughput_p50": 262.0,
-    "latency_p50_ms": 259.0,
-    "provider": "Together",
-    "fetched_at": "2026-12-03T00:01:23"
+    "throughput_p50": 229.0,
+    "latency_p50_ms": 360.0,
+    "provider": "Reka",
+    "fetched_at": "2026-12-10T19:49:17"
   },
   "deepseek/deepseek-v4-flash": {
     "throughput_p50": 163.0,
@@ -168,136 +168,136 @@
     "fetched_at": "2026-12-03T22:53:46"
   },
   "x-ai/grok-4.7": {
-    "throughput_p50": 84.0,
-    "latency_p50_ms": 2119.0,
-    "provider": "xAI",
-    "fetched_at": "2026-12-03T00:01:20"
+    "throughput_p50": 144.5,
+    "latency_p50_ms": 1080.0,
+    "provider": "Amazon Bedrock",
+    "fetched_at": "2026-12-10T19:49:15"
   },
   "x-ai/grok-4.6": {
-    "throughput_p50": 71.0,
-    "latency_p50_ms": 1394.0,
+    "throughput_p50": 76.0,
+    "latency_p50_ms": 1570.0,
     "provider": "xAI",
-    "fetched_at": "2026-12-03T00:01:28"
+    "fetched_at": "2026-12-10T19:49:22"
   },
   "moonshotai/kimi-k3.1-pro": {
-    "throughput_p50": 243.0,
-    "latency_p50_ms": 1424.0,
+    "throughput_p50": 170.0,
+    "latency_p50_ms": 2005.0,
     "provider": "Amazon Bedrock",
-    "fetched_at": "2026-12-03T00:01:14"
+    "fetched_at": "2026-12-10T19:49:06"
   },
   "z-ai/glm-5.3": {
-    "throughput_p50": 200.0,
-    "latency_p50_ms": 402.0,
+    "throughput_p50": 242.0,
+    "latency_p50_ms": 477.0,
     "provider": "BaseTen",
-    "fetched_at": "2026-12-03T00:01:26"
+    "fetched_at": "2026-12-10T19:49:21"
   },
   "mistralai/mistral-large-4-0": {
-    "throughput_p50": 82.0,
-    "latency_p50_ms": 968.0,
+    "throughput_p50": 77.0,
+    "latency_p50_ms": 2785.0,
     "provider": "Mistral",
-    "fetched_at": "2026-12-03T00:01:17"
+    "fetched_at": "2026-12-10T19:49:10"
   },
   "nvidia/nemotron-3.5-super-vl": {
-    "throughput_p50": 394.0,
-    "latency_p50_ms": 316.0,
+    "throughput_p50": 220.0,
+    "latency_p50_ms": 336.0,
     "provider": "DeepInfra",
-    "fetched_at": "2026-12-03T00:01:15"
+    "fetched_at": "2026-12-10T19:49:08"
   },
   "nvidia/nemotron-3.5-lightning": {
-    "throughput_p50": 675.5,
-    "latency_p50_ms": 123.0,
+    "throughput_p50": 710.0,
+    "latency_p50_ms": 213.0,
     "provider": "ModelRun",
-    "fetched_at": "2026-12-03T00:01:28"
+    "fetched_at": "2026-12-10T19:49:22"
   },
   "openai/gpt-6.1-terra-pro": {
-    "throughput_p50": 99.0,
-    "latency_p50_ms": 4396.0,
-    "provider": "Azure",
-    "fetched_at": "2026-12-03T00:01:13"
+    "throughput_p50": 68.0,
+    "latency_p50_ms": 9156.0,
+    "provider": "OpenAI",
+    "fetched_at": "2026-12-10T19:49:05"
   },
   "openai/gpt-6.1-terra": {
-    "throughput_p50": 82.0,
-    "latency_p50_ms": 971.0,
+    "throughput_p50": 100.0,
+    "latency_p50_ms": 1000.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:14"
+    "fetched_at": "2026-12-10T19:49:05"
   },
   "openai/gpt-6.1-sol-pro": {
-    "throughput_p50": 52.0,
-    "latency_p50_ms": 11230.0,
-    "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:17"
+    "throughput_p50": 97.0,
+    "latency_p50_ms": 181862.0,
+    "provider": "Azure",
+    "fetched_at": "2026-12-10T19:49:10"
   },
   "openai/gpt-6.1-sol": {
-    "throughput_p50": 135.5,
-    "latency_p50_ms": 2274.0,
+    "throughput_p50": 247.0,
+    "latency_p50_ms": 2014.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:17"
+    "fetched_at": "2026-12-10T19:49:11"
   },
   "openai/gpt-6-luna-pro": {
-    "throughput_p50": 157.0,
-    "latency_p50_ms": 4330.0,
+    "throughput_p50": 262.0,
+    "latency_p50_ms": 6784.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:19"
+    "fetched_at": "2026-12-10T19:49:13"
   },
   "openai/gpt-6-luna": {
-    "throughput_p50": 142.0,
-    "latency_p50_ms": 306.0,
+    "throughput_p50": 149.0,
+    "latency_p50_ms": 304.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:19"
+    "fetched_at": "2026-12-10T19:49:14"
   },
   "openai/gpt-6-sol-pro": {
-    "throughput_p50": 90.0,
-    "latency_p50_ms": 2508.0,
+    "throughput_p50": 68.5,
+    "latency_p50_ms": 2496.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:19"
+    "fetched_at": "2026-12-10T19:49:14"
   },
   "openai/gpt-6-sol": {
-    "throughput_p50": 109.0,
-    "latency_p50_ms": 1496.0,
+    "throughput_p50": 79.0,
+    "latency_p50_ms": 1590.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:20"
+    "fetched_at": "2026-12-10T19:49:15"
   },
   "openai/gpt-6-astra": {
-    "throughput_p50": 71.0,
-    "latency_p50_ms": 3174.0,
-    "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:23"
+    "throughput_p50": 52.0,
+    "latency_p50_ms": 2201.0,
+    "provider": "Amazon Bedrock",
+    "fetched_at": "2026-12-10T19:49:18"
   },
   "openai/gpt-6-astra-pro": {
-    "throughput_p50": 49.0,
-    "latency_p50_ms": 9380.0,
+    "throughput_p50": 41.0,
+    "latency_p50_ms": 8494.0,
     "provider": "OpenAI",
-    "fetched_at": "2026-12-03T00:01:23"
+    "fetched_at": "2026-12-10T19:49:18"
   },
   "anthropic/claude-fable-5.2": {
-    "throughput_p50": 269.0,
-    "latency_p50_ms": 1385.0,
+    "throughput_p50": 82.0,
+    "latency_p50_ms": 4437.0,
     "provider": "Anthropic",
-    "fetched_at": "2026-12-03T00:01:11"
+    "fetched_at": "2026-12-10T19:49:02"
   },
   "anthropic/claude-haiku-5.5": {
-    "throughput_p50": 174.0,
-    "latency_p50_ms": 1314.0,
+    "throughput_p50": 177.0,
+    "latency_p50_ms": 1294.0,
     "provider": "Claude Platform on AWS",
-    "fetched_at": "2026-12-03T00:01:17"
+    "fetched_at": "2026-12-10T19:49:09"
   },
   "anthropic/claude-sonnet-5.5": {
-    "throughput_p50": 112.0,
-    "latency_p50_ms": 1750.0,
-    "provider": "Claude Platform on AWS",
-    "fetched_at": "2026-12-03T00:01:18"
+    "throughput_p50": 122.0,
+    "latency_p50_ms": 694.0,
+    "provider": "Azure",
+    "fetched_at": "2026-12-10T19:49:12"
   },
   "anthropic/claude-opus-5.5": {
-    "throughput_p50": 205.0,
-    "latency_p50_ms": 983.0,
+    "throughput_p50": 171.0,
+    "latency_p50_ms": 1518.0,
     "provider": "Anthropic",
-    "fetched_at": "2026-12-03T00:01:20"
+    "fetched_at": "2026-12-10T19:49:15"
   },
   "anthropic/claude-fable-5.1": {
-    "throughput_p50": 63.0,
-    "latency_p50_ms": 2736.0,
-    "provider": "Azure",
-    "fetched_at": "2026-12-03T00:01:24"
+    "throughput_p50": 75.0,
+    "latency_p50_ms": 2557.0,
+    "provider": "Anthropic",
+    "fetched_at": "2026-12-10T19:49:19"
   },
   "anthropic/claude-sonnet-5": {
     "throughput_p50": 87.0,
@@ -330,22 +330,22 @@
     "fetched_at": "2026-12-03T22:53:52"
   },
   "google/gemini-4-hydrogen": {
-    "throughput_p50": 139.0,
-    "latency_p50_ms": 2466.0,
+    "throughput_p50": 195.0,
+    "latency_p50_ms": 1877.0,
     "provider": "Google AI Studio",
-    "fetched_at": "2026-12-03T00:01:11"
+    "fetched_at": "2026-12-10T19:49:01"
   },
   "google/gemini-4-argon": {
-    "throughput_p50": 41.0,
-    "latency_p50_ms": 5349.0,
+    "throughput_p50": 59.0,
+    "latency_p50_ms": 4666.0,
     "provider": "Google AI Studio",
-    "fetched_at": "2026-12-03T00:01:16"
+    "fetched_at": "2026-12-10T19:49:08"
   },
   "google/gemini-3.7-flash": {
-    "throughput_p50": 94.0,
-    "latency_p50_ms": 14585.0,
+    "throughput_p50": 97.0,
+    "latency_p50_ms": 2395.0,
     "provider": "Google",
-    "fetched_at": "2026-12-03T00:01:27"
+    "fetched_at": "2026-12-10T19:49:21"
   },
   "google/gemini-3.6-flash": {
     "throughput_p50": 152.0,
@@ -378,28 +378,28 @@
     "fetched_at": "2026-12-03T22:53:47"
   },
   "deepseek/deepseek-v4.1-flash-1017": {
-    "throughput_p50": 578.0,
-    "latency_p50_ms": 305.0,
+    "throughput_p50": 700.0,
+    "latency_p50_ms": 196.0,
     "provider": "BaseTen",
-    "fetched_at": "2026-12-03T00:01:14"
+    "fetched_at": "2026-12-10T19:49:07"
   },
   "deepseek/deepseek-v4-flash-vision-exp": {
-    "throughput_p50": 62.0,
-    "latency_p50_ms": 2303.0,
+    "throughput_p50": 56.0,
+    "latency_p50_ms": 1536.0,
     "provider": "DeepInfra",
-    "fetched_at": "2026-12-03T00:01:26"
+    "fetched_at": "2026-12-10T19:49:20"
   },
   "deepseek/deepseek-v4-pro-0813": {
-    "throughput_p50": 78.0,
-    "latency_p50_ms": 772.0,
-    "provider": "Parasail",
-    "fetched_at": "2026-12-03T00:01:28"
-  },
-  "deepseek/deepseek-v4-flash-0731": {
-    "throughput_p50": 198.0,
+    "throughput_p50": 103.0,
     "latency_p50_ms": 273.0,
     "provider": "Relace",
-    "fetched_at": "2026-12-03T00:01:30"
+    "fetched_at": "2026-12-10T19:49:22"
+  },
+  "deepseek/deepseek-v4-flash-0731": {
+    "throughput_p50": 208.0,
+    "latency_p50_ms": 240.0,
+    "provider": "Cohere",
+    "fetched_at": "2026-12-10T19:49:24"
   },
   "deepseek/deepseek-v3.2": {
     "throughput_p50": 29.0,
@@ -439,39 +439,39 @@
   },
   "qwen/qwen3.8-max-prime": {
     "throughput_p50": 61.0,
-    "latency_p50_ms": 1842.0,
+    "latency_p50_ms": 2228.0,
     "provider": "Alibaba",
-    "fetched_at": "2026-12-03T00:01:18"
+    "fetched_at": "2026-12-10T19:49:13"
   },
   "qwen/qwen3.8-omni-flash": {
-    "throughput_p50": 59.0,
-    "latency_p50_ms": 1674.0,
+    "throughput_p50": 46.0,
+    "latency_p50_ms": 2854.0,
     "provider": "Alibaba",
-    "fetched_at": "2026-12-03T00:01:21"
+    "fetched_at": "2026-12-10T19:49:16"
   },
   "qwen/qwen3.8-max-0902": {
-    "throughput_p50": 40.0,
-    "latency_p50_ms": 1664.0,
+    "throughput_p50": 76.0,
+    "latency_p50_ms": 1113.0,
     "provider": "Alibaba",
-    "fetched_at": "2026-12-03T00:01:24"
+    "fetched_at": "2026-12-10T19:49:18"
   },
   "qwen/qwen3.8-flash": {
-    "throughput_p50": 76.0,
-    "latency_p50_ms": 1307.0,
+    "throughput_p50": 79.0,
+    "latency_p50_ms": 1166.0,
     "provider": "Alibaba",
-    "fetched_at": "2026-12-03T00:01:25"
+    "fetched_at": "2026-12-10T19:49:20"
   },
   "qwen/qwen3.8-27b": {
-    "throughput_p50": 297.0,
-    "latency_p50_ms": 350.0,
-    "provider": "Wafer",
-    "fetched_at": "2026-12-03T00:01:27"
+    "throughput_p50": 438.0,
+    "latency_p50_ms": 241.0,
+    "provider": "Cerebras",
+    "fetched_at": "2026-12-10T19:49:21"
   },
   "qwen/qwen3.8-2.4t-a95b": {
-    "throughput_p50": 127.0,
-    "latency_p50_ms": 1316.0,
-    "provider": "Venice",
-    "fetched_at": "2026-12-03T00:01:28"
+    "throughput_p50": 165.0,
+    "latency_p50_ms": 858.0,
+    "provider": "Fireworks",
+    "fetched_at": "2026-12-10T19:49:22"
   },
   "qwen/qwen3.7-flash": {
     "throughput_p50": 80.0,
@@ -522,22 +522,22 @@
     "fetched_at": "2026-12-03T22:53:48"
   },
   "meta/muse-ember": {
-    "throughput_p50": 190.0,
-    "latency_p50_ms": 2391.0,
+    "throughput_p50": 151.0,
+    "latency_p50_ms": 2532.0,
     "provider": "Google",
-    "fetched_at": "2026-12-03T00:01:12"
+    "fetched_at": "2026-12-10T19:49:03"
   },
   "meta/muse-spark-open": {
-    "throughput_p50": 206.0,
-    "latency_p50_ms": 360.0,
-    "provider": "Fireworks",
-    "fetched_at": "2026-12-03T00:01:15"
+    "throughput_p50": 242.0,
+    "latency_p50_ms": 193.0,
+    "provider": "BaseTen",
+    "fetched_at": "2026-12-10T19:49:08"
   },
   "meta/muse-wonder": {
-    "throughput_p50": 109.0,
-    "latency_p50_ms": 2589.0,
+    "throughput_p50": 107.0,
+    "latency_p50_ms": 1758.0,
     "provider": "Google",
-    "fetched_at": "2026-12-03T00:01:16"
+    "fetched_at": "2026-12-10T19:49:09"
   },
   "meta/muse-spark-1.3-contributor": {
     "throughput_p50": 73.0,
@@ -546,10 +546,10 @@
     "fetched_at": "2026-11-13T23:01:37"
   },
   "meta/muse-spark-1.3": {
-    "throughput_p50": 114.0,
-    "latency_p50_ms": 3265.0,
+    "throughput_p50": 146.0,
+    "latency_p50_ms": 2396.0,
     "provider": "Google",
-    "fetched_at": "2026-12-03T00:01:24"
+    "fetched_at": "2026-12-10T19:49:19"
   },
   "meta/muse-spark-1.2-contributor": {
     "throughput_p50": 134.0,
@@ -558,16 +558,16 @@
     "fetched_at": "2026-11-13T23:01:37"
   },
   "meta/muse-glimmer-30b": {
-    "throughput_p50": 125.0,
-    "latency_p50_ms": 349.0,
-    "provider": "DeepInfra",
-    "fetched_at": "2026-12-03T00:01:29"
+    "throughput_p50": 93.0,
+    "latency_p50_ms": 148.0,
+    "provider": "Together",
+    "fetched_at": "2026-12-10T19:49:23"
   },
   "meta/muse-spark-1.2": {
-    "throughput_p50": 139.0,
-    "latency_p50_ms": 2516.0,
+    "throughput_p50": 200.0,
+    "latency_p50_ms": 2340.0,
     "provider": "Meta",
-    "fetched_at": "2026-12-03T00:01:29"
+    "fetched_at": "2026-12-10T19:49:23"
   },
   "meta/muse-spark-1.1": {
     "throughput_p50": 240.0,
@@ -582,10 +582,10 @@
     "fetched_at": "2026-12-03T22:53:44"
   },
   "baidu/ernie-light-dt-1.0-intl": {
-    "throughput_p50": 28.0,
-    "latency_p50_ms": 1849.0,
+    "throughput_p50": 77.0,
+    "latency_p50_ms": 1020.0,
     "provider": "Baidu",
-    "fetched_at": "2026-12-03T00:01:11"
+    "fetched_at": "2026-12-10T19:49:02"
   },
   "nex-agi/nex-n2.6": {
     "throughput_p50": 100.0,
@@ -594,76 +594,76 @@
     "fetched_at": "2026-11-26T00:00:52"
   },
   "thinkingmachines/inkling-2-small": {
-    "throughput_p50": 211.0,
-    "latency_p50_ms": 501.0,
+    "throughput_p50": 187.0,
+    "latency_p50_ms": 624.0,
     "provider": "Together",
-    "fetched_at": "2026-12-03T00:01:11"
+    "fetched_at": "2026-12-10T19:49:02"
   },
   "liquid/lfm-3-1.7b": {
-    "throughput_p50": 377.0,
-    "latency_p50_ms": 144.0,
+    "throughput_p50": 290.5,
+    "latency_p50_ms": 157.0,
     "provider": "Liquid",
-    "fetched_at": "2026-12-03T00:01:12"
+    "fetched_at": "2026-12-10T19:49:03"
   },
   "kt/midm-k-3.0-pro": {
-    "throughput_p50": 248.0,
-    "latency_p50_ms": 543.0,
+    "throughput_p50": 147.0,
+    "latency_p50_ms": 635.0,
     "provider": "KT",
-    "fetched_at": "2026-12-03T00:01:12"
+    "fetched_at": "2026-12-10T19:49:03"
   },
   "ricursiveai/ripple-65b-preview": {
-    "throughput_p50": 86.0,
-    "latency_p50_ms": 384.0,
+    "throughput_p50": 88.5,
+    "latency_p50_ms": 434.0,
     "provider": "Together",
-    "fetched_at": "2026-12-03T00:01:13"
+    "fetched_at": "2026-12-10T19:49:04"
   },
   "tencent/hy4": {
-    "throughput_p50": 92.0,
-    "latency_p50_ms": 511.0,
+    "throughput_p50": 122.0,
+    "latency_p50_ms": 835.0,
     "provider": "Together",
-    "fetched_at": "2026-12-03T00:01:13"
+    "fetched_at": "2026-12-10T19:49:04"
   },
   "motif-technologies/motif-3": {
-    "throughput_p50": 78.5,
-    "latency_p50_ms": 1036.0,
+    "throughput_p50": 82.0,
+    "latency_p50_ms": 428.0,
     "provider": "KT",
-    "fetched_at": "2026-12-03T00:01:13"
+    "fetched_at": "2026-12-10T19:49:04"
   },
   "z-ai/glm-5.3-flashx-legal": {
-    "throughput_p50": 121.0,
-    "latency_p50_ms": 798.0,
+    "throughput_p50": 99.0,
+    "latency_p50_ms": 822.0,
     "provider": "Z.AI",
-    "fetched_at": "2026-12-03T00:01:13"
+    "fetched_at": "2026-12-10T19:49:04"
   },
   "particle-ai/particle-1": {
-    "throughput_p50": 226.0,
-    "latency_p50_ms": 378.0,
+    "throughput_p50": 179.0,
+    "latency_p50_ms": 354.0,
     "provider": "Particle AI",
-    "fetched_at": "2026-12-03T00:01:13"
+    "fetched_at": "2026-12-10T19:49:05"
   },
   "minimax/minimax-m3.1-flash": {
-    "throughput_p50": 162.0,
-    "latency_p50_ms": 568.0,
-    "provider": "Inferact vLLM",
-    "fetched_at": "2026-12-03T00:01:14"
+    "throughput_p50": 251.0,
+    "latency_p50_ms": 783.0,
+    "provider": "Venice",
+    "fetched_at": "2026-12-10T19:49:06"
   },
   "elorian/glimpse": {
-    "throughput_p50": 40.0,
-    "latency_p50_ms": 1294.0,
+    "throughput_p50": 146.0,
+    "latency_p50_ms": 738.0,
     "provider": "Together",
-    "fetched_at": "2026-12-03T00:01:15"
+    "fetched_at": "2026-12-10T19:49:07"
   },
   "reflection/beam-1.0-501b-a23b": {
-    "throughput_p50": 467.5,
-    "latency_p50_ms": 153.0,
+    "throughput_p50": 465.0,
+    "latency_p50_ms": 166.0,
     "provider": "BaseTen",
-    "fetched_at": "2026-12-03T00:01:15"
+    "fetched_at": "2026-12-10T19:49:07"
   },
   "prism-ml/ternary-bonsai-2-9b": {
-    "throughput_p50": 67.0,
-    "latency_p50_ms": 325.0,
+    "throughput_p50": 60.0,
+    "latency_p50_ms": 581.0,
     "provider": "Darkbloom",
-    "fetched_at": "2026-12-03T00:01:15"
+    "fetched_at": "2026-12-10T19:49:07"
   },
   "moondream/moondream3-preview": {
     "throughput_p50": 228.0,
@@ -690,22 +690,22 @@
     "fetched_at": "2026-11-15T23:24:37"
   },
   "liquid/lfm-2.5-24b-a2b": {
-    "throughput_p50": 230.0,
-    "latency_p50_ms": 216.0,
+    "throughput_p50": 299.0,
+    "latency_p50_ms": 133.0,
     "provider": "Liquid",
-    "fetched_at": "2026-12-03T00:01:16"
+    "fetched_at": "2026-12-10T19:49:08"
   },
   "scaledown/summarize": {
-    "throughput_p50": 99.0,
-    "latency_p50_ms": 706.0,
+    "throughput_p50": 65.0,
+    "latency_p50_ms": 3424.0,
     "provider": "ScaleDown",
-    "fetched_at": "2026-12-03T00:01:16"
+    "fetched_at": "2026-12-10T19:49:09"
   },
   "scaledown/extract": {
-    "throughput_p50": 115.0,
-    "latency_p50_ms": 2230.0,
+    "throughput_p50": 63.0,
+    "latency_p50_ms": 4174.0,
     "provider": "ScaleDown",
-    "fetched_at": "2026-12-03T00:01:16"
+    "fetched_at": "2026-12-10T19:49:09"
   },
   "stepfun/step-5-preview": {
     "throughput_p50": 86.0,
@@ -714,10 +714,10 @@
     "fetched_at": "2026-12-03T00:01:16"
   },
   "inclusionai/ling-3.1-flash": {
-    "throughput_p50": 63.0,
-    "latency_p50_ms": 1642.0,
+    "throughput_p50": 65.5,
+    "latency_p50_ms": 814.0,
     "provider": "Ant Digital",
-    "fetched_at": "2026-12-03T00:01:17"
+    "fetched_at": "2026-12-10T19:49:10"
   },
   "unbiased/pareto-26.10-preview": {
     "throughput_p50": 28.0,
@@ -726,34 +726,34 @@
     "fetched_at": "2026-11-15T23:24:37"
   },
   "perceptron/perceptron-mk1.5": {
-    "throughput_p50": 65.0,
-    "latency_p50_ms": 340.0,
+    "throughput_p50": 75.0,
+    "latency_p50_ms": 921.0,
     "provider": "Perceptron",
-    "fetched_at": "2026-12-03T00:01:18"
+    "fetched_at": "2026-12-10T19:49:12"
   },
   "fireworks/ember-1": {
-    "throughput_p50": 72.0,
-    "latency_p50_ms": 919.0,
+    "throughput_p50": 47.0,
+    "latency_p50_ms": 2508.0,
     "provider": "Fireworks",
-    "fetched_at": "2026-12-03T00:01:18"
+    "fetched_at": "2026-12-10T19:49:12"
   },
   "z-ai/glm-5.3-prime": {
-    "throughput_p50": 118.0,
-    "latency_p50_ms": 4307.0,
+    "throughput_p50": 96.0,
+    "latency_p50_ms": 811.0,
     "provider": "Alibaba",
-    "fetched_at": "2026-12-03T00:01:18"
+    "fetched_at": "2026-12-10T19:49:13"
   },
   "aion-labs/aion-3.5-mini": {
     "throughput_p50": 56.0,
-    "latency_p50_ms": 1498.0,
+    "latency_p50_ms": 1704.0,
     "provider": "AionLabs",
-    "fetched_at": "2026-12-03T00:01:18"
+    "fetched_at": "2026-12-10T19:49:13"
   },
   "aion-labs/aion-3.5": {
     "throughput_p50": 52.0,
-    "latency_p50_ms": 1986.0,
+    "latency_p50_ms": 2002.0,
     "provider": "AionLabs",
-    "fetched_at": "2026-12-03T00:01:18"
+    "fetched_at": "2026-12-10T19:49:13"
   },
   "upstage/solar-mini4": {
     "throughput_p50": 67.0,
@@ -762,40 +762,40 @@
     "fetched_at": "2026-12-03T00:01:19"
   },
   "cohere/command-a-plus": {
-    "throughput_p50": 197.0,
-    "latency_p50_ms": 149.0,
+    "throughput_p50": 129.0,
+    "latency_p50_ms": 638.0,
     "provider": "Cohere",
-    "fetched_at": "2026-12-03T00:01:19"
+    "fetched_at": "2026-12-10T19:49:13"
   },
   "xiaomi/mimo-v2.6-pro-ultraspeed": {
-    "throughput_p50": 120.0,
-    "latency_p50_ms": 2598.0,
+    "throughput_p50": 101.0,
+    "latency_p50_ms": 6154.0,
     "provider": "Xiaomi",
-    "fetched_at": "2026-12-03T00:01:20"
+    "fetched_at": "2026-12-10T19:49:15"
   },
   "xiaomi/mimo-v2.6-flash": {
-    "throughput_p50": 127.5,
-    "latency_p50_ms": 995.0,
+    "throughput_p50": 144.0,
+    "latency_p50_ms": 1124.0,
     "provider": "Featherless",
-    "fetched_at": "2026-12-03T00:01:20"
+    "fetched_at": "2026-12-10T19:49:15"
   },
   "xiaomi/mimo-v2.6-pro": {
-    "throughput_p50": 92.0,
-    "latency_p50_ms": 1178.0,
+    "throughput_p50": 171.0,
+    "latency_p50_ms": 492.0,
     "provider": "PrimaLabs",
-    "fetched_at": "2026-12-03T00:01:20"
+    "fetched_at": "2026-12-10T19:49:15"
   },
   "prism-ml/ternary-bonsai-2-27b": {
-    "throughput_p50": 15.0,
-    "latency_p50_ms": 4717.0,
+    "throughput_p50": 24.0,
+    "latency_p50_ms": 627.0,
     "provider": "Darkbloom",
-    "fetched_at": "2026-12-03T00:01:21"
+    "fetched_at": "2026-12-10T19:49:16"
   },
   "z-ai/glm-5.3-flashx": {
-    "throughput_p50": 82.0,
-    "latency_p50_ms": 1725.0,
+    "throughput_p50": 84.0,
+    "latency_p50_ms": 1227.0,
     "provider": "Z.AI",
-    "fetched_at": "2026-12-03T00:01:21"
+    "fetched_at": "2026-12-10T19:49:16"
   },
   "inference-net/schematron-v2-turbo": {
     "throughput_p50": 241.0,
@@ -816,16 +816,16 @@
     "fetched_at": "2026-12-05T17:28:28"
   },
   "sakana/fugu-max": {
-    "throughput_p50": 20.5,
-    "latency_p50_ms": 3538.0,
+    "throughput_p50": 33.0,
+    "latency_p50_ms": 3176.0,
     "provider": "Sakana AI",
-    "fetched_at": "2026-12-03T00:01:22"
+    "fetched_at": "2026-12-10T19:49:17"
   },
   "inclusionai/ling-3.0-flash-vl": {
-    "throughput_p50": 81.0,
-    "latency_p50_ms": 414.0,
+    "throughput_p50": 80.0,
+    "latency_p50_ms": 429.0,
     "provider": "DeepInfra",
-    "fetched_at": "2026-12-03T00:01:23"
+    "fetched_at": "2026-12-10T19:49:17"
   },
   "nex-agi/nex-n2.5-mini": {
     "throughput_p50": 65.0,
@@ -840,10 +840,10 @@
     "fetched_at": "2026-11-26T00:01:02"
   },
   "ibm-granite/granite-4.2-8b": {
-    "throughput_p50": 98.0,
-    "latency_p50_ms": 240.0,
+    "throughput_p50": 114.0,
+    "latency_p50_ms": 220.0,
     "provider": "CoreWeave",
-    "fetched_at": "2026-12-03T00:01:25"
+    "fetched_at": "2026-12-10T19:49:19"
   },
   "tencent/hy4-preview": {
     "throughput_p50": 66.0,
@@ -852,34 +852,34 @@
     "fetched_at": "2026-12-03T00:01:25"
   },
   "z-ai/glm-5.3-flash": {
-    "throughput_p50": 201.0,
-    "latency_p50_ms": 234.0,
-    "provider": "Particle AI",
-    "fetched_at": "2026-12-03T00:01:25"
+    "throughput_p50": 308.5,
+    "latency_p50_ms": 393.0,
+    "provider": "ModelRun",
+    "fetched_at": "2026-12-10T19:49:20"
   },
   "tencent/hy-mt2-1.8b": {
-    "throughput_p50": 115.5,
-    "latency_p50_ms": 540.0,
+    "throughput_p50": 127.0,
+    "latency_p50_ms": 420.0,
     "provider": "Tencent",
-    "fetched_at": "2026-12-03T00:01:26"
+    "fetched_at": "2026-12-10T19:49:20"
   },
   "tencent/hy-mt2-30b-a3b": {
-    "throughput_p50": 116.5,
-    "latency_p50_ms": 558.0,
+    "throughput_p50": 59.0,
+    "latency_p50_ms": 644.0,
     "provider": "Tencent",
-    "fetched_at": "2026-12-03T00:01:26"
+    "fetched_at": "2026-12-10T19:49:20"
   },
   "tencent/hy-mt2-7b": {
-    "throughput_p50": 55.0,
-    "latency_p50_ms": 551.0,
+    "throughput_p50": 60.0,
+    "latency_p50_ms": 549.0,
     "provider": "Tencent",
-    "fetched_at": "2026-12-03T00:01:26"
+    "fetched_at": "2026-12-10T19:49:21"
   },
   "bytedance-seed/seed-2-1-turbo": {
-    "throughput_p50": 39.0,
-    "latency_p50_ms": 1865.0,
+    "throughput_p50": 42.0,
+    "latency_p50_ms": 1990.0,
     "provider": "Seed",
-    "fetched_at": "2026-12-03T00:01:28"
+    "fetched_at": "2026-12-10T19:49:22"
   },
   "sakana/sakana-namazu": {
     "throughput_p50": 130.0,
@@ -888,10 +888,10 @@
     "fetched_at": "2026-11-15T23:24:40"
   },
   "upstage/solar-pro4": {
-    "throughput_p50": 37.0,
-    "latency_p50_ms": 971.0,
+    "throughput_p50": 81.5,
+    "latency_p50_ms": 1354.0,
     "provider": "KT",
-    "fetched_at": "2026-12-03T00:01:29"
+    "fetched_at": "2026-12-10T19:49:23"
   },
   "inclusionai/ling-3.0-tiny": {
     "throughput_p50": 159.5,
@@ -900,10 +900,10 @@
     "fetched_at": "2026-11-26T00:01:07"
   },
   "thinkingmachines/inkling-small": {
-    "throughput_p50": 78.0,
-    "latency_p50_ms": 474.0,
+    "throughput_p50": 104.0,
+    "latency_p50_ms": 203.0,
     "provider": "DeepInfra",
-    "fetched_at": "2026-12-03T00:01:30"
+    "fetched_at": "2026-12-10T19:49:24"
   },
   "inclusionai/ling-3.0-flash": {
     "throughput_p50": 103.0,
@@ -1296,10 +1296,10 @@
     "fetched_at": "2026-12-03T22:53:54"
   },
   "openai/gpt-5.2-codex": {
-    "throughput_p50": 51.0,
-    "latency_p50_ms": 3444.0,
+    "throughput_p50": 46.0,
+    "latency_p50_ms": 1625.0,
     "provider": "Azure",
-    "fetched_at": "2026-12-03T00:01:36"
+    "fetched_at": "2026-12-10T19:49:33"
   },
   "z-ai/glm-4.7": {
     "throughput_p50": 52.0,
@@ -2022,22 +2022,22 @@
     "fetched_at": "2026-12-05T18:57:41"
   },
   "qwen/qwen4-max": {
-    "throughput_p50": 66.0,
-    "latency_p50_ms": 1908.0,
+    "throughput_p50": 70.0,
+    "latency_p50_ms": 1424.0,
     "provider": "Alibaba",
-    "fetched_at": "2026-12-03T00:01:10"
+    "fetched_at": "2026-12-10T19:49:00"
   },
   "google/gemini-4-neon": {
-    "throughput_p50": 76.0,
-    "latency_p50_ms": 5373.0,
+    "throughput_p50": 137.5,
+    "latency_p50_ms": 3176.0,
     "provider": "Google AI Studio",
-    "fetched_at": "2026-12-03T00:01:10"
+    "fetched_at": "2026-12-10T19:49:00"
   },
   "openai/gpt-6.2-astra-pro": {
-    "throughput_p50": 69.0,
-    "latency_p50_ms": 93817.0,
+    "throughput_p50": 39.0,
+    "latency_p50_ms": 5399.0,
     "provider": "Azure",
-    "fetched_at": "2026-12-03T00:01:10"
+    "fetched_at": "2026-12-10T19:49:00"
   },
   "openai/gpt-6.2-astra": {
     "throughput_p50": 67.0,
@@ -2070,40 +2070,40 @@
     "fetched_at": "2026-12-05T17:28:43"
   },
   "upstage/solar-mini-4-5": {
-    "throughput_p50": 150.0,
-    "latency_p50_ms": 506.0,
+    "throughput_p50": 157.0,
+    "latency_p50_ms": 1274.0,
     "provider": "Upstage",
-    "fetched_at": "2026-12-03T00:01:09"
+    "fetched_at": "2026-12-10T19:48:58"
   },
   "upstage/solar-pro-4-contributor": {
-    "throughput_p50": 19.0,
-    "latency_p50_ms": 1003.0,
+    "throughput_p50": 67.5,
+    "latency_p50_ms": 1824.0,
     "provider": "Upstage",
-    "fetched_at": "2026-12-03T00:01:09"
+    "fetched_at": "2026-12-10T19:48:58"
   },
   "xiaomi/mimo-v2.6-flash-mopd": {
-    "throughput_p50": 132.5,
-    "latency_p50_ms": 1550.0,
+    "throughput_p50": 212.5,
+    "latency_p50_ms": 1227.0,
     "provider": "Featherless",
-    "fetched_at": "2026-12-03T00:01:09"
+    "fetched_at": "2026-12-10T19:48:58"
   },
   "thinkingmachines/inkling-2-mini": {
-    "throughput_p50": 226.0,
-    "latency_p50_ms": 508.0,
+    "throughput_p50": 206.5,
+    "latency_p50_ms": 360.0,
     "provider": "PrimeIntellect",
-    "fetched_at": "2026-12-03T00:01:09"
+    "fetched_at": "2026-12-10T19:48:59"
   },
   "radixark/daisyrose-27b": {
-    "throughput_p50": 98.5,
-    "latency_p50_ms": 784.0,
+    "throughput_p50": 126.5,
+    "latency_p50_ms": 693.0,
     "provider": "DeepInfra",
-    "fetched_at": "2026-12-03T00:01:10"
+    "fetched_at": "2026-12-10T19:48:59"
   },
   "mistralai/pixtral-large-2502": {
     "throughput_p50": 68.0,
-    "latency_p50_ms": 630.0,
+    "latency_p50_ms": 406.0,
     "provider": "Amazon Bedrock",
-    "fetched_at": "2026-12-03T00:01:10"
+    "fetched_at": "2026-12-10T19:48:59"
   },
   "tngtech/deepseek-r1t2-chimera": {
     "throughput_p50": 102.0,
@@ -2124,52 +2124,52 @@
     "fetched_at": "2026-12-03T22:53:54"
   },
   "recursive/flint-v1.1:free": {
-    "throughput_p50": 29.0,
-    "latency_p50_ms": 905.0,
+    "throughput_p50": 40.0,
+    "latency_p50_ms": 906.0,
     "provider": "Recursive",
-    "fetched_at": "2026-12-03T00:01:08"
+    "fetched_at": "2026-12-10T19:48:57"
   },
   "z-ai/glm-5.4": {
-    "throughput_p50": 150.0,
-    "latency_p50_ms": 576.0,
+    "throughput_p50": 226.0,
+    "latency_p50_ms": 554.0,
     "provider": "Modal",
-    "fetched_at": "2026-12-03T00:01:08"
+    "fetched_at": "2026-12-10T19:48:57"
   },
   "amazon/ergo-1.0": {
-    "throughput_p50": 132.0,
-    "latency_p50_ms": 542.0,
+    "throughput_p50": 224.0,
+    "latency_p50_ms": 422.0,
     "provider": "Reka",
-    "fetched_at": "2026-12-03T00:01:08"
+    "fetched_at": "2026-12-10T19:48:57"
   },
   "scaledown/toolcall:free": {
-    "throughput_p50": 3.0,
-    "latency_p50_ms": 43084.0,
+    "throughput_p50": 56.0,
+    "latency_p50_ms": 2728.0,
     "provider": "ScaleDown",
-    "fetched_at": "2026-12-03T00:01:08"
+    "fetched_at": "2026-12-10T19:48:57"
   },
   "stepfun/step-5": {
-    "throughput_p50": 46.0,
-    "latency_p50_ms": 3411.0,
-    "provider": "StepFun",
-    "fetched_at": "2026-12-03T00:01:09"
+    "throughput_p50": 185.0,
+    "latency_p50_ms": 570.0,
+    "provider": "Together",
+    "fetched_at": "2026-12-10T19:48:58"
   },
   "inclusionai/ling-3.2-air": {
-    "throughput_p50": 129.5,
-    "latency_p50_ms": 826.0,
+    "throughput_p50": 96.0,
+    "latency_p50_ms": 728.0,
     "provider": "Featherless",
-    "fetched_at": "2026-12-03T00:01:09"
+    "fetched_at": "2026-12-10T19:48:58"
   },
   "deepseek/deepseek-v4.1-flash-1017:tee": {
-    "throughput_p50": 55.0,
-    "latency_p50_ms": 1193.0,
+    "throughput_p50": 35.0,
+    "latency_p50_ms": 4421.0,
     "provider": "Near AI",
-    "fetched_at": "2026-12-03T00:01:15"
+    "fetched_at": "2026-12-10T19:49:07"
   },
   "z-ai/glm-5.3-flash:tee": {
-    "throughput_p50": 77.5,
-    "latency_p50_ms": 899.0,
+    "throughput_p50": 44.0,
+    "latency_p50_ms": 1694.0,
     "provider": "Near AI",
-    "fetched_at": "2026-12-03T00:01:26"
+    "fetched_at": "2026-12-10T19:49:20"
   },
   "minimax/minimax-m4": {
     "throughput_p50": 84.0,
@@ -2254,5 +2254,11 @@
     "latency_p50_ms": 20167.0,
     "provider": "Chutes",
     "fetched_at": "2026-12-10T00:00:55"
+  },
+  "qwen/qwen3.5-27b:tee": {
+    "throughput_p50": 67.5,
+    "latency_p50_ms": 2025.0,
+    "provider": "Chutes",
+    "fetched_at": "2026-12-10T19:49:32"
   }
 }
