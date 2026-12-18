@@ -143,10 +143,33 @@ for oid, a in mp.items():
 # usuario confirmou. Entram na tabela com selo explicito, nunca como se fossem ok cru.
 usable_free = {i for i,p in probe.items() if p["status"] in ("ok", "agentic")}
 seen = {r["id"] for r in rows}
+
+def _resolve_free_base(fid: str):
+    """Resolve o modelo-base para herdar IQ de um modelo :free.
+    Remove prefixo ~ (alias) e sufixo :free, depois busca no mapping.
+    Se não achar exato, tenta match por prefixo do provider/modelo (ex: z-ai/glm-).
+    """
+    base_id = fid[:-5]  # remove :free
+    if base_id.startswith("~"):
+        base_id = base_id[1:]  # remove ~ prefixo de alias
+    # 1. Match exato no mapping
+    if base_id in mp:
+        return mp[base_id]
+    # 2. Fallback: busca por prefixo provider/modelo (ex: z-ai/glm-)
+    prefix = base_id.split("/")[0] + "/" + base_id.split("/")[1].split("-")[0] + "-"
+    # ex: z-ai/glm-5.3 -> prefix = z-ai/glm-
+    #     z-ai/glm-latest -> prefix = z-ai/glm-
+    candidates = [v for k, v in mp.items() if k.startswith(prefix)]
+    if candidates:
+        # Pega o de maior versão (heurística: último alfabeticamente costuma ser mais novo)
+        # Ou o com maior IQ
+        return max(candidates, key=lambda x: x.get("confidence", 0))
+    return None
+
 for fid, pf in probe.items():
     if fid not in usable_free or fid in seen or fid not in ors:
         continue
-    base = mp.get(fid[:-5])
+    base = _resolve_free_base(fid)
     r = build_row(fid, base["aiiq_id"] if base else None, free=True)
     if r:
         r["agentic"] = pf["status"] == "agentic"
