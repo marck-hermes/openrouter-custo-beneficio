@@ -4,3 +4,4 @@ mapping.json
 free_probe.json
 rows_final.json
 .vercel
+__pycache__/

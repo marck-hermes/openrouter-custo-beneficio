@@ -101,6 +101,61 @@ def step_openrouter():
     return len(doc["data"])
 
 
+def step_zdr():
+    """Fetch ZDR endpoint data from OpenRouter and merge into or_models.json"""
+    log("1b. ZDR: buscando endpoints com política de retenção...")
+    try:
+        zdr_doc = fetch_json("https://openrouter.ai/api/v1/endpoints/zdr")
+        zdr_endpoints = zdr_doc.get("data", [])
+        
+        # Aggregate best tier per model
+        # All endpoints in this response are ZDR-eligible.
+        # safety_retention: false = native ZDR (always eligible)
+        # safety_retention: true = Safety Retention (eligible only if user allows)
+        # Models NOT in this list = RETENTION_TRAINING (no ZDR endpoints)
+        model_has_native_zdr = set()
+        model_has_safety_retention = set()
+        
+        for ep in zdr_endpoints:
+            mid = ep.get("model_id")
+            if not mid:
+                continue
+            
+            if ep.get("safety_retention"):
+                model_has_safety_retention.add(mid)
+            else:
+                model_has_native_zdr.add(mid)
+        
+        # Load current or_models.json and inject zdr_tier
+        or_file = DATA / "or_models.json"
+        or_doc = json.loads(or_file.read_text(encoding="utf-8"))
+        
+        for m in or_doc.get("data", []):
+            mid = m["id"]
+            if mid in model_has_native_zdr:
+                m["zdr_tier"] = "ZDR"
+            elif mid in model_has_safety_retention:
+                m["zdr_tier"] = "SAFETY_RETENTION"
+            else:
+                m["zdr_tier"] = "RETENTION_TRAINING"
+        
+        or_file.write_text(json.dumps(or_doc, ensure_ascii=False), encoding="utf-8")
+        
+        # Summary
+        from collections import Counter
+        tier_counts = Counter(m.get("zdr_tier") for m in or_doc.get("data", []))
+        log(f"1b. ZDR: {len(or_doc.get('data', []))} modelos classificados — {dict(tier_counts)}")
+        
+    except Exception as e:
+        log(f"1b. ZDR: falha ({e}); continuando sem dados de ZDR")
+        # Ensure zdr_tier field exists (null) even on failure
+        or_file = DATA / "or_models.json"
+        or_doc = json.loads(or_file.read_text(encoding="utf-8"))
+        for m in or_doc.get("data", []):
+            m.setdefault("zdr_tier", None)
+        or_file.write_text(json.dumps(or_doc, ensure_ascii=False), encoding="utf-8")
+
+
 def step_aiiq():
     doc = fetch_json("https://www.aiiq.org/api/v1/models")
     (DATA / "aiiq_v1_models.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
@@ -366,6 +421,7 @@ def main():
 
     log(f"== OpenRouter: custo x beneficio — refresh {datetime.date.today().isoformat()} ==")
     step_openrouter()
+    step_zdr()
     step_aiiq()
     step_mapping()
     step_probe(skip_probe=skip_probe)

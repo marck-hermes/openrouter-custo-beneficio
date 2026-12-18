@@ -128,6 +128,7 @@ def build_row(oid, aiiq_id, free=False):
         "flexOut": flex_pricing.get(oid, {}).get("out"),
         "flexCache": flex_pricing.get(oid, {}).get("cache"),
         "flexProvider": flex_pricing.get(oid, {}).get("provider"),
+        "zdr": m.get("zdr_tier"),
     }
 
 
@@ -454,6 +455,9 @@ TMPL = r"""<!DOCTYPE html>
   td.sorted{background:#f0f6ff}
   .tag{display:inline-block;background:#e3f2e6;color:#1d7a33;border-radius:20px;padding:1px 7px;font-size:11px;font-weight:600}
   .tag.flex{background:#e0e7ff;color:#3730a3}
+  .tag.zdr{background:#dcfce7;color:#166534}
+  .tag.sr{background:#fef3c7;color:#92400e}
+  .tag.rt{background:#f3f4f6;color:#6b7280}
   .warn{display:inline-block;background:#fdf0d5;color:#8a5a00;border-radius:20px;padding:1px 7px;font-size:11px;font-weight:600}
   .muted{color:#8a97a5}
   .rowlink{cursor:pointer}
@@ -709,6 +713,7 @@ TMPL = r"""<!DOCTYPE html>
       <div class="check"><input id="fFree" type="checkbox"><span>So gratuitos</span></div>
       <div class="check"><input id="fTools" type="checkbox"><span>Exigir function calling</span></div>
       <div class="check"><input id="fFlex" type="checkbox"><span>Mostrar preços Flex</span></div>
+      <div class="check"><input id="fZdr" type="checkbox"><span>Só ZDR</span></div>
     </div>
     <div style="overflow-x:auto">
     <table id="mainTable">
@@ -716,6 +721,7 @@ TMPL = r"""<!DOCTYPE html>
         <th data-k="name">Modelo</th><th data-k="provider">Provedor</th>
         <th data-k="cu" class="num">Agente</th><th data-k="iq" class="num">IQ</th>
         <th data-k="code" class="num">Codigo</th><th data-k="rel" class="num">Confiab.</th>
+        <th data-k="zdr" title="Politica de retencao de dados do provedor (ZDR / Safety Retention)">Retencao</th>
         <th data-k="costNow" class="num">US$/mes</th><th data-k="per1mNow" class="num">US$/1M prompt</th>
         <th data-k="inP" class="num">Entrada</th><th data-k="outP" class="num">Saida</th>
         <th data-k="ctx" class="num">Contexto</th><th data-k="modality" title="Modalidades de entrada aceitas">Entrada</th>
@@ -736,7 +742,12 @@ TMPL = r"""<!DOCTYPE html>
   <b>Limitacoes.</b> __LIMITS__<br>
   <b>Colunas derivadas.</b> "Agente" = <code>computer-use</code> do AI IQ. "Posicao" = percentil entre os
   __N__ modelos com essa dimensao. "US$/1M prompt" = custo medio por milhao de tokens de prompt ja ponderado
-  pelo cache &mdash; comparavel entre modelos, ao contrario da media bruta de entrada e saida.
+  pelo cache &mdash; comparavel entre modelos, ao contrario da media bruta de entrada e saida.<br>
+  <b>Retencao.</b> <span class="tag zdr">ZDR</span> = ha endpoint com Zero Data Retention nativo
+  (nao retem prompts/respostas apos processamento). <span class="tag sr">SR</span> = Safety Retention
+  (endpoints podem reter para seguranca/abuso; so elegiveis se a conta permitir). <span class="tag rt">R+T</span>
+  = nenhum endpoint ZDR (provedor pode reter e treinar). Fonte: <code>openrouter.ai/api/v1/endpoints/zdr</code>,
+  classificacao pelo melhor endpoint publico do modelo; filtros de conta/guardrail podem restringir.
 </footer>
 <script>
 const DATA = __DATA__;
@@ -824,6 +835,7 @@ function showDetail(r){
   el.innerHTML = "<b>"+r.name+"</b> "+(r.free?'<span class="tag">GRATUITO</span>':"")+
       (r.rmand?' <span class="warn">reasoning obrigatorio</span>':"")+
       "<br><span class='muted'>"+r.id+" &middot; AI IQ: "+(r.aiiq||"—")+" &middot; "+(r.modality||"—")+"</span>"+
+      "<br>Retencao de dados: <b>"+zdrBadge(r.zdr)+"</b>"+
       "<br>Score agentico: <b>"+fmt(r.cu,0)+"</b> (percentil "+fmt(pctOf(r.cu),0)+") &nbsp;&middot;&nbsp; IQ composto: <b>"+fmt(r.iq,0)+"</b>"+
       "<br>Custo mensal no mix atual: <b>"+fmtC(r.costNow)+"</b> &nbsp;&middot;&nbsp; US$/1M prompt: <b>US$ "+fmtP(r.per1mNow)+"</b>"+
       "<br>Entrada US$ "+fmt(pr.in,4)+" &middot; Saida US$ "+fmt(pr.out,4)+" &middot; Cache read "
@@ -844,6 +856,13 @@ function modalityIcons(mod){
   const parts = input.split("+");
   const icons = {"text":"\uD83D\uDCDD","image":"\uD83D\uDCF7","audio":"\uD83D\uDD0A","video":"\uD83C\uDFAC","file":"\uD83D\uDCC4"};
   return parts.map(p=>icons[p] || p).join("");
+}
+
+function zdrBadge(z){
+  if(z==="ZDR") return "<span class='tag zdr' title='Zero Data Retention: nenhum endpoint retem prompts/respostas apos processamento'>ZDR</span>";
+  if(z==="SAFETY_RETENTION") return "<span class='tag sr' title='Safety Retention: sem ZDR nativo; endpoints so elegiveis se sua conta permitir Safety Retention'>SR</span>";
+  if(z==="RETENTION_TRAINING") return "<span class='tag rt' title='Sem endpoint ZDR: provedor pode reter e treinar com o conteudo'>R+T</span>";
+  return "<span class='muted'>\u2014</span>";
 }
 
 function renderValue(){
@@ -991,7 +1010,7 @@ window.addEventListener("resize", drawChart);
 const providers=[...new Set(DATA.map(r=>r.provider))].sort();
 document.getElementById("fProvider").innerHTML += providers.map(p=>"<option>"+p+"</option>").join("");
 let sorts=[{key:"cu",dir:-1}];
-const numCols=[2,3,4,5,6,7,8,9,10];
+const numCols=[2,3,4,5,7,8,9,10,11];
 
 // ---- favoritos (persistidos no localStorage do navegador) ----
 const FAV_KEY="orcb_favoritos_v1";
@@ -1018,6 +1037,7 @@ function applyFilters(){
   const maxCost=parseFloat(document.getElementById("fMaxCost").value);
   const onlyFree=document.getElementById("fFree").checked;
   const needTools=document.getElementById("fTools").checked;
+  const onlyZdr=document.getElementById("fZdr").checked;
   const onlyFav=document.getElementById("fOnlyFav").checked;
   const favSet=new Set(favs);
   function matches(r){
@@ -1027,6 +1047,7 @@ function applyFilters(){
     if(!isNaN(maxCost) && (r.costNow==null||r.costNow>maxCost)) return false;
     if(onlyFree && !r.free) return false;
     if(needTools && !r.tools) return false;
+    if(onlyZdr && r.zdr!=="ZDR") return false;
     return true;
   }
   // Favoritos entram SEMPRE (ignoram os filtros), exceto quando "so favoritos" esta ligado.
@@ -1037,8 +1058,9 @@ function applyFilters(){
   list.sort((a,b)=>{
     const fa=favSet.has(a.id)?1:0, fb=favSet.has(b.id)?1:0;
     if(fa!==fb) return fb-fa;            // favoritos primeiro
+    const zrank=v=>v==="ZDR"?3:(v==="SAFETY_RETENTION"?2:(v==="RETENTION_TRAINING"?1:0));
     for(const s of sorts){
-      const av=a[s.key], bv=b[s.key];
+      const av=s.key==="zdr"?zrank(a.zdr):a[s.key], bv=s.key==="zdr"?zrank(b.zdr):b[s.key];
       if(av==null&&bv==null) continue;
       if(av==null) return 1; if(bv==null) return -1;
       const c=typeof av==="string"?av.localeCompare(bv):av-bv;
@@ -1050,14 +1072,14 @@ function applyFilters(){
   updateFavCount();
   showFlex = document.getElementById("fFlex").checked;
   applyMix();
-  const labels={name:"Modelo",provider:"Provedor",cu:"Agente",iq:"IQ",code:"Codigo",rel:"Confiab.",
+  const labels={name:"Modelo",provider:"Provedor",cu:"Agente",iq:"IQ",code:"Codigo",rel:"Confiab.",zdr:"Retencao",
     costNow:"US$/mes",per1mNow:"US$/1M prompt",inP:"Entrada",outP:"Saida",ctx:"Contexto",modality:"Entrada"};
   document.querySelectorAll("#mainTable th").forEach(th=>{
     const k=th.dataset.k, idx=sorts.findIndex(s=>s.key===k);
     th.classList.toggle("sorted",idx>=0);
     th.textContent=labels[k]+(idx>=0?(sorts[idx].dir===1?" \u25b2":" \u25bc")+(sorts.length>1?" "+(idx+1):""):"");
   });
-  const colMap={name:0,provider:1,cu:2,iq:3,code:4,rel:5,costNow:6,per1mNow:7,inP:8,outP:9,ctx:10,modality:11};
+  const colMap={name:0,provider:1,cu:2,iq:3,code:4,rel:5,zdr:6,costNow:7,per1mNow:8,inP:9,outP:10,ctx:11,modality:12};
   const colIdxs=new Set(sorts.map(s=>colMap[s.key]));
   document.querySelector("#mainTable tbody").innerHTML=list.map(r=>{
     const flexBadge = r.flexIn ? " <span class='tag flex' title='Flex tier: input US$ "+fmt(r.flexIn,2)+"/1M, output US$ "+fmt(r.flexOut,2)+"/1M, cache read US$ "+fmt(r.flexCache,3)+"/1M (via "+(r.flexProvider||"provider")+"). Use service_tier: flex ou :floor no model ID.'>\u26A1 Flex</span>" : "";
@@ -1066,6 +1088,7 @@ function applyFilters(){
     const star = "<span class='favstar"+(isFav?" on":"")+"' data-fav='"+r.id+"' title='"+(isFav?"Remover dos favoritos":"Fixar no topo (ignora filtros)")+"'>"+(isFav?"\u2b50":"\u2606")+"</span>";
     const cells=[star+r.name+(r.free?" <span class='tag'>FREE</span>":"")+(r.rmand?" <span class='warn'>R</span>":"")+(r.cacheEst?" <span class='warn' title='sem preco de cache publicado; custo usa a entrada como pior caso'>cache~</span>":"")+flexBadge,
       r.provider,fmt(r.cu,0),fmt(r.iq,0),fmt(r.code,0),fmt(r.rel,0),
+      zdrBadge(r.zdr),
       fmtC(r.costNow),fmtP(r.per1mNow),fmt(pr.in,4),fmt(pr.out,4),fmt(r.ctx,0),
       modalityIcons(r.modality)];
     const tds=cells.map((c,i)=>{
@@ -1075,7 +1098,7 @@ function applyFilters(){
     return "<tr class='rowlink"+(isFav?" is-fav":"")+"' data-id='"+r.id+"'>"+tds+"</tr>";
   }).join("");
 }
-["fSearch","fProvider","fMinCu","fMaxCost","fFree","fTools","fFlex","fOnlyFav"].forEach(id=>
+["fSearch","fProvider","fMinCu","fMaxCost","fFree","fTools","fFlex","fZdr","fOnlyFav"].forEach(id=>
   document.getElementById(id).addEventListener("input",applyFilters));
 
 // Clique na estrela: alterna favorito e nao abre o detalhe (stopPropagation)
